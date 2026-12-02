@@ -2,9 +2,9 @@
 
 Spencer Kraisler — draft.
 
-**Latest PDF:** [youla.pdf](../../releases/latest/download/youla.pdf)
+**Latest PDF:** [youla.pdf](youla.pdf) (also at [releases/latest](../../releases/latest/download/youla.pdf))
 
-Every push to `main` compiles the book and publishes a new release, so the link above always points to the newest version. Earlier versions are listed under Releases.
+Every push to `main` compiles the book, commits the new `youla.pdf` to the repository, and publishes a release. Earlier versions are in the history of `youla.pdf` and under Releases. If you edit locally, run `git pull` before pushing, since the build adds a commit.
 
 ## Contents
 - Part I — The Loop and Its Parameter (Ch. 1–7)
