@@ -1,0 +1,160 @@
+\chapter{Design in the \texorpdfstring{$\Theta$}{Theta} Domain}\label{ch:design}
+
+
+\Cref{thm:closed-loop} turns feedback design into a choice of one stable transfer matrix $\Theta(s)$, on which every closed-loop map depends affinely. This chapter uses that fact in three ways. Best achievable performance becomes a projection. Hard limits become interpolation constraints that no $\Theta(s)$ can move. Robustness becomes a norm bound on an affine function of $\Theta(s)$.
+
+\begin{standing}
+As in \cref{ch:youla}, $P(s)=N(s)M(s)^{-1}=\Mt(s)^{-1}\Nt(s)$ with the double Bezout identity \eqref{eq:double-bezout}.
+\end{standing}
+
+\section{The achievable closed loops}
+
+By \cref{thm:youla,thm:closed-loop}, the loop matrices that internally stabilizing controllers can produce are
+\begin{equation*}
+  \Big\{\, \Hcl_0(s)+\begin{bmatrix}-N(s)\\ M(s)\end{bmatrix}\Theta(s)\begin{bmatrix}\Mt(s) & -\Nt(s)\end{bmatrix} \;:\; \Theta(s)\in\RHinf,\ Y_\Theta(s)\text{ biproper}\Big\}.
+\end{equation*}
+Apart from the condition at infinity, this is an affine set. So any closed-loop specification that defines a convex set of loop matrices, such as a norm bound on a weighted closed-loop map, defines a convex set of parameters $\Theta(s)$. The set $\stab(P)$ itself is not convex in $K(s)$, but the image of the design problem in $\Theta(s)$ is. Every design problem below has the form
+\begin{equation}\label{eq:model-matching}
+  \text{minimize}\quad \norm{T_1(s)-T_2(s)\Theta(s)T_3(s)}
+\end{equation}
+over stable $\Theta(s)$, where $T_1(s)$, $T_2(s)$, and $T_3(s)$ are stable and fixed by the plant, the weights, and the central controller. This is the \emph{model-matching problem} \cite[\S6.1]{Vid11b}.
+
+\section{Best \texorpdfstring{$\mathcal H_2$}{H2} performance is a projection}
+
+Solving \eqref{eq:model-matching} in the $\mathcal H_2$ norm needs three facts about rational functions on the imaginary axis.
+
+\begin{definition}[Conjugates, inner functions, and the two halves of $\RLtwo$]\label{def:inner}
+We use three notions.
+\begin{enumerate}[label=(\alph*)]
+  \item For $G(s)\in\Rs^{a\times b}$, define $\para G(s):=G(-s)\T$, the \emph{para-Hermitian conjugate}. On the imaginary axis, $\para G(j\omega)=G(j\omega)^*$.
+  \item $G(s)\in\RHinf$ is \emph{inner} if $\para G(s)G(s)=I$, and \emph{co-inner} if $G(s)\para G(s)=I$.
+  \item $\RLtwo$ is the set of strictly proper real-rational matrices with no poles on the imaginary axis. It carries the inner product
+  \begin{equation*}
+    \langle F,G\rangle:=\frac{1}{2\pi}\int_{-\infty}^{\infty}\tr\big(F(j\omega)^*G(j\omega)\big)\,d\omega
+  \end{equation*}
+  and the norm $\norm{\cdot}_2$. $\RHtwo^\perp$ is the subset of $\RLtwo$ with all poles in the open right half-plane.
+\end{enumerate}
+\end{definition}
+
+An inner $G(s)$ is lossless: $\norm{G(s)\vb u}_2=\norm{\vb u}_2$ for every signal $\vb u$ of finite energy. Every $F(s)\in\RLtwo$ splits uniquely, by partial fractions, as
+\begin{equation}\label{eq:split}
+  F(s)=[F]_+(s)+[F]_-(s),\qquad [F]_+(s)\in\RHtwo,\quad [F]_-(s)\in\RHtwo^\perp,
+\end{equation}
+and the two parts are orthogonal \cite[\S4.3]{ZDG96}.
+
+\begin{theorem}[$\mathcal H_2$ model matching {\cite[Lemma~6.3.1]{Vid11b}}]\label{thm:h2-projection}
+Let $T_1(s)\in\RHtwo$, let $T_2(s)\in\RHinf$ be inner, and let $T_3(s)\in\RHinf$ be co-inner. Set $\Gamma(s):=\para T_2(s)T_1(s)\para T_3(s)$. For every $\Theta(s)\in\RHtwo$,
+\begin{equation}\label{eq:h2-pythagoras}
+\begin{aligned}
+  \norm{T_1-T_2\Theta T_3}_2^2
+  ={}& \norm{(I-T_2\para T_2)T_1}_2^2 + \norm{\para T_2T_1(I-\para T_3T_3)}_2^2\\
+     &+ \norm{[\Gamma]_-}_2^2 + \norm{[\Gamma]_+-\Theta}_2^2 ,
+\end{aligned}
+\end{equation}
+where the argument $(s)$ is dropped inside the norms. So the unique minimizer is $\Theta_{\mathrm{opt}}(s)=[\Gamma]_+(s)$, and the minimum is the sum of the first three terms.
+\end{theorem}
+
+\begin{proof}
+Fix $\omega$ and write $T_2$ for $T_2(j\omega)$. Since $T_2^*T_2=I$, the matrix $\mathcal P:=T_2T_2^*$ is an orthogonal projection. For any matrix $F$ with the right number of rows,
+\begin{equation*}
+  \tr(F^*F)=\tr(F^*\mathcal P F)+\tr\big(F^*(I-\mathcal P)F\big),\qquad \tr(F^*\mathcal P F)=\tr\big((T_2^*F)^*(T_2^*F)\big).
+\end{equation*}
+Integrating over $\omega$ gives $\norm F_2^2=\norm{\para T_2F}_2^2+\norm{(I-T_2\para T_2)F}_2^2$. The same argument on the right, with the projection $\para T_3T_3$, gives $\norm G_2^2=\norm{G\para T_3}_2^2+\norm{G(I-\para T_3T_3)}_2^2$.
+
+Apply the first identity to $F=T_1-T_2\Theta T_3$. Since $(I-T_2\para T_2)T_2=0$, the second term is $\norm{(I-T_2\para T_2)T_1}_2^2$, which does not involve $\Theta$. The first term is $\norm G_2^2$ with $G:=\para T_2T_1-\Theta T_3$. Apply the second identity to $G$. Since $T_3(I-\para T_3T_3)=0$, it splits into $\norm{\para T_2T_1(I-\para T_3T_3)}_2^2$ and $\norm{\Gamma-\Theta}_2^2$. Finally, $\Gamma(s)\in\RLtwo$, because $T_1(s)$ is strictly proper and stable and $\para T_2(s)$, $\para T_3(s)$ have no poles on the imaginary axis. By \eqref{eq:split}, $\Gamma-\Theta=[\Gamma]_-+([\Gamma]_+-\Theta)$ is a sum of orthogonal terms.
+\end{proof}
+
+The proof is Pythagoras, used three times. The inner factor $T_2(s)$ moves the error into a space where $\Theta(s)$ acts directly. What $\Theta(s)$ cannot reach splits into three orthogonal pieces. The first two are the parts of $T_1(s)$ outside the range of $T_2(s)$ and $T_3(s)$. The third, $[\Gamma]_-(s)$, is the part that only an unstable parameter could cancel. Part II applies this theorem to LQG, where the minimum is the optimal cost and the minimizer is $\Theta(s)=0$.
+
+When $T_2(s)$ or $T_3(s)$ is not inner, one first factors it as an inner function times a unit of $\RHinf$, and absorbs the unit into the parameter \cite[\S13.7]{ZDG96}. This changes neither the set of achievable maps nor the minimum.
+
+\begin{example}[The cost of a nonminimum-phase zero]\label{ex:h2-nmp}
+Let $P(s)=(2-s)/(2+s)$. It is stable, and inner. We ask the closed loop to follow the reference model $T_d(s)=1/(s+1)$ as closely as possible in $\mathcal H_2$. By \cref{cor:stable-gang}, $T(s)=P(s)\Theta(s)$, so the problem is \eqref{eq:model-matching} with $T_1(s)=T_d(s)$, $T_2(s)=P(s)$, and $T_3(s)=1$. Then
+\begin{equation*}
+  \Gamma(s)=\frac{2+s}{2-s}\cdot\frac{1}{s+1}=\frac{1/3}{s+1}+\frac{4/3}{2-s},
+\end{equation*}
+so $\Theta_{\mathrm{opt}}(s)=\dfrac{1}{3(s+1)}$, and the first two terms of \eqref{eq:h2-pythagoras} vanish. The minimum is
+\begin{equation*}
+  \norm{[\Gamma]_-}_2=\frac{4}{3}\Big\lVert\frac{1}{2-s}\Big\rVert_2=\frac{4}{3}\cdot\frac12=\frac23 ,
+\end{equation*}
+compared with $\norm{T_d}_2=1/\sqrt2\approx0.71$. A numerical evaluation of the integral confirms the value $2/3$. The zero at $s=2$ forces $T(2)=0$. The projection measures what that single constraint costs.
+\end{example}
+
+\section{What no controller can do}
+
+\Cref{thm:interp} fixes the closed loop at the plant's unstable poles and nonminimum-phase zeros. By the maximum modulus principle, \cref{prop:norms}(b), values inside the right half-plane bound the values on the imaginary axis. Together they give limits that hold for every stabilizing controller.
+
+\begin{theorem}[Peak bounds]\label{thm:peak}
+Let $P(s)$ be scalar with a real pole $p>0$ and a real zero $z>0$, $p\neq z$. Every $K(s)\in\stab(P)$ gives
+\begin{equation*}
+  \norm{S}_\infty\ \ge\ \frac{z+p}{\abs{z-p}},\qquad
+  \norm{T}_\infty\ \ge\ \frac{z+p}{\abs{z-p}} .
+\end{equation*}
+\end{theorem}
+
+\begin{proof}
+By \cref{thm:interp}, $S(p)=0$ and $S(z)=1$. Let $B(s):=(s-p)/(s+p)$. It is stable, and $\abs{B(j\omega)}=1$ for every $\omega$. Since $S(p)=0$, the quotient $S(s)/B(s)$ is stable, and it has the same magnitude as $S(s)$ on the imaginary axis. By the maximum modulus principle,
+\begin{equation*}
+  \norm{S}_\infty = \norm{S/B}_\infty \ \ge\ \frac{\abs{S(z)}}{\abs{B(z)}} = \frac{z+p}{\abs{z-p}} .
+\end{equation*}
+For $T(s)$, use $T(z)=0$, $T(p)=1$, and $B(s):=(s-z)/(s+z)$ in the same way. For complex $p$ and $z$, the same argument with $B(s):=(s-p)/(s+\bar p)$, which is analytic and bounded but not real-rational, gives the bound $\abs{z+\bar p}/\abs{z-p}$.
+\end{proof}
+
+For the running plant, $p=1$ and $z=2$, so $\norm S_\infty\ge3$ and $\norm T_\infty\ge3$ for every stabilizing controller. \Cref{fig:gang} shows designs with peaks $7$, $9.4$, and $3.12$. No choice of $\Theta(s)$ can go below $3$, because no choice of $\Theta(s)$ can move $S(1)$ or $S(2)$. An unstable pole close to a nonminimum-phase zero makes the bound large: as $z\to p$ it grows without limit.
+
+The same mechanism gives a global constraint.
+
+\begin{theorem}[Bode sensitivity integral {\cite[\S6.2]{ZDG96}}]\label{thm:bode}
+Let $P(s)$ and $K(s)$ be scalar, let $K(s)$ stabilize $P(s)$, and let $P(s)K(s)$ have relative degree at least $2$. Then
+\begin{equation*}
+  \int_0^\infty \ln\abs{S(j\omega)}\,d\omega = \pi\sum_i\operatorname{Re}p_i ,
+\end{equation*}
+where $p_i$ are the poles of $P(s)K(s)$ in the open right half-plane, counted with multiplicity.
+\end{theorem}
+
+The right side counts the unstable poles of the plant, which no $\Theta(s)$ can change, and those of the controller, which $\Theta(s)$ can add. Sensitivity reduction ($\ln\abs S<0$) at some frequencies must be paid for by amplification at others, and an unstable controller only raises the price. For the running plant with $\Theta(s)=-4$, the controller $K(s)=8(s+1)/(s^2+4s+15)$ is stable and strictly proper. A numerical evaluation of the integral gives $\pi$, as the theorem predicts for the single unstable pole $p=1$.
+
+\section{Robustness is a bound on an affine function of \texorpdfstring{$\Theta$}{Theta}}
+
+\Cref{thm:stable-robust} gave a robustness condition for stable plants in terms of $\Theta(s)$ alone. The general version has the same structure.
+
+\begin{theorem}[Robust stability]\label{thm:robust}
+Let $K(s)$ stabilize $P(s)$, and let $\Delta(s)\in\RHinf$.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Additive error.} If $\norm{K\So\Delta}_\infty<1$, then $K(s)$ stabilizes $P(s)+\Delta(s)$.
+  \item \emph{Multiplicative error at the output.} If $\norm{\Delta\To}_\infty<1$, then $K(s)$ stabilizes $\big(I+\Delta(s)\big)P(s)$.
+\end{enumerate}
+For $K(s)=K_\Theta(s)$, the two maps are $K(s)\So(s)=M(s)X_\Theta(s)$ and $\To(s)=N(s)X_\Theta(s)$.
+\end{theorem}
+
+\begin{proof}
+Write $L(s):=\left[\begin{smallmatrix} I & P(s)\\ -K(s) & I\end{smallmatrix}\right]$, so that $\Hcl(s)=L(s)^{-1}$. A perturbed plant changes only the upper-right block of $L(s)$, to $P(s)+E(s)$, where $E(s)=\Delta(s)$ in (a) and $E(s)=\Delta(s)P(s)$ in (b). Let $\hat E(s):=\left[\begin{smallmatrix} 0 & E(s)\\ 0 & 0\end{smallmatrix}\right]$. The key identity is
+\begin{equation*}
+  L(s)+\hat E(s) = L(s)\big(I+\Hcl(s)\hat E(s)\big) = \big(I+\hat E(s)\Hcl(s)\big)L(s).
+\end{equation*}
+(a) Here $I+\Hcl\hat E=\left[\begin{smallmatrix} I & \So\Delta\\ 0 & I+K\So\Delta\end{smallmatrix}\right]$. Its inverse is stable when $(I+K\So\Delta)^{-1}$ is, which the Neumann series guarantees when $\norm{K\So\Delta}_\infty<1$ \cite[Lemma~2.2.3]{Vid11a}. Then the perturbed loop matrix $(I+\Hcl\hat E)^{-1}\Hcl$ is stable, and in particular proper.
+
+(b) Here $I+\hat E\Hcl=\left[\begin{smallmatrix} I+\Delta\To & \Delta P\Si\\ 0 & I\end{smallmatrix}\right]$, using $PK\So=\To$. The same argument applies with $\Hcl(I+\hat E\Hcl)^{-1}$.
+
+The last claim is \cref{cor:gang}.
+\end{proof}
+
+Both conditions are norm bounds on affine functions of $\Theta(s)$, so the set of parameters that guarantees a given level of robustness is convex. Both depend on $\Theta(s)$ only through $X_\Theta(s)=X(s)+\Theta(s)\Mt(s)$. For a stable plant, $M(s)=I$ and $X(s)=0$, and (a) becomes \cref{thm:stable-robust}. The conditions are also necessary, in the sense of \cite[Thms.~7.4.1--7.4.2]{Vid11b}: if the bound fails at some frequency, some admissible error destabilizes the loop.
+
+\section{The algebraic view}\label{sec:alg7}
+
+For a scalar plant, \cref{thm:interp} has an exact algebraic form. Write $(N)$ for the principal ideal $N(s)\RHinf$ generated by $N(s)$. Membership in $(N)$ means vanishing at every zero of $N(s)$ in $\Cpe$, with at least the same multiplicity \cite[\S2.1]{Vid11a}.
+
+\begin{proposition}[Achievable sensitivities]\label{prop:achievable-ideals}
+Let $P(s)=N(s)/M(s)$ be scalar. A pair $\big(S(s),T(s)\big)$ of stable functions is produced by some $K_\Theta(s)$ if and only if
+\begin{equation*}
+  S(s)+T(s)=1,\qquad T(s)\in(N),\qquad S(s)\in(M),
+\end{equation*}
+and the quotient $S(s)/M(s)$ is biproper.
+\end{proposition}
+
+\begin{proof}
+If $K(s)=K_\Theta(s)$, then $T=NX_\Theta$ and $S=MY_\Theta$ by \cref{cor:gang}, and $Y_\Theta$ is biproper. Conversely, write $T=Na$ and $S=Mb$ with $a,b$ stable and $b$ biproper. Then $Na+Mb=1$, so $(a,b)$ solves the Bezout equation. As in the proof of \cref{thm:youla}, every solution has the form $a=X+\Theta M$ and $b=Y-\Theta N$ for a stable $\Theta$. Then $T=NX_\Theta$, $S=MY_\Theta$, and $K_\Theta(s)$ produces them.
+\end{proof}
+
+So the interpolation constraints are ideal memberships. The nonminimum-phase zeros generate the ideal $(N)$, which must contain $T(s)$. The unstable poles generate the ideal $(M)$, which must contain $S(s)$. The Bezout identity says that these two ideals together generate the whole ring, which is exactly what allows $S(s)+T(s)=1$. Everything else is free, and $\Theta(s)$ is the coordinate that describes this freedom.

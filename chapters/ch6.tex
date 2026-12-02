@@ -1,0 +1,356 @@
+\chapter{The Youla Parameterization}\label{ch:youla}
+
+
+This chapter proves the main theorem. Every controller that stabilizes $P(s)$ has the form
+\begin{equation*}
+  K(s) = (Y(s)-\Theta(s)\Nt(s))^{-1}(X(s)+\Theta(s)\Mt(s)) = (\Xt(s)+M(s)\Theta(s))(\Yt(s)-N(s)\Theta(s))^{-1}
+\end{equation*}
+for exactly one stable $\Theta(s)$, and every closed-loop map is affine in $\Theta(s)$. The proof rests on one observation: internal stability is the statement that a single matrix built from coprime factors is unimodular. Once the theorem is proved, we read $\Theta(s)$ as a signal map and list what it cannot change.
+
+\begin{standing}
+$P(s)=N(s)M(s)^{-1}=\Mt(s)^{-1}\Nt(s)$ are right and left coprime factorizations, and $X(s),Y(s),\Xt(s),\Yt(s)\in\RHinf$ satisfy the double Bezout identity \eqref{eq:double-bezout}.
+\end{standing}
+
+\section{Internal stability in terms of factors}
+
+\begin{theorem}[Stability through factors {\cite[Thm.~5.1.6]{Vid11a}, \cite[Lemma~5.10]{ZDG96}}]\label{thm:factorstab}
+Let the controller have a left coprime factorization $K(s)=\Mt_c(s)^{-1}\Nt_c(s)$, with $\Mt_c(s)\in\RHinf^{m\times m}$ and $\Nt_c(s)\in\RHinf^{m\times p}$, and let
+\begin{equation*}
+  \Lambda(s) := \Mt_c(s)M(s)+\Nt_c(s)N(s) .
+\end{equation*}
+The loop is internally stable if and only if $\Lambda(s)$ is unimodular. In that case
+\begin{equation}\label{eq:H-factors}
+  \Hcl(s) = \begin{bmatrix} I & 0\\ 0 & 0\end{bmatrix} + \begin{bmatrix} -N(s)\\ M(s)\end{bmatrix}\Lambda(s)^{-1}\begin{bmatrix}\Nt_c(s) & \Mt_c(s)\end{bmatrix}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $\Lambda(s)=\Mt_c(s)(I+K(s)P(s))M(s)$. When $\Lambda(s)$ is invertible, so is $I+K(s)P(s)$, and
+\begin{equation*}
+  \Si(s) = (I+K(s)P(s))^{-1} = M(s)\Lambda(s)^{-1}\Mt_c(s) .
+\end{equation*}
+Then $P(s)\Si(s)=N(s)\Lambda(s)^{-1}\Mt_c(s)$, $K(s)\So(s)=\Si(s) K(s)=M(s)\Lambda(s)^{-1}\Nt_c(s)$, and $\So(s)=I-P(s)K(s)\So(s)=I-N(s)\Lambda(s)^{-1}\Nt_c(s)$. These four blocks are \eqref{eq:H-factors}.
+
+If $\Lambda(s)$ is unimodular, every block in \eqref{eq:H-factors} is stable. In particular $\Si(s)$ is proper, so the loop is well-posed, and it is internally stable.
+
+Conversely, suppose the loop is internally stable. Then $I+K(s)P(s)$ is invertible, so $\Lambda(s)$ is too, and \eqref{eq:H-factors} holds. The column $\left[\begin{smallmatrix}-N(s)\\ M(s)\end{smallmatrix}\right]$ has the stable left inverse $\big[{-X(s)}\ \ Y(s)\big]$, since $X(s)N(s)+Y(s)M(s)=I$. The row $\big[\,\Nt_c(s)\ \ \Mt_c(s)\,\big]$ has a stable right inverse $\left[\begin{smallmatrix} X_c(s)\\ Y_c(s)\end{smallmatrix}\right]$, since the controller factorization is left coprime. Hence
+\begin{equation*}
+  \Lambda(s)^{-1} = \begin{bmatrix} -X(s) & Y(s)\end{bmatrix}\left(\Hcl(s)-\begin{bmatrix} I & 0\\ 0 & 0\end{bmatrix}\right)\begin{bmatrix} X_c(s)\\ Y_c(s)\end{bmatrix}\in\RHinf .
+\end{equation*}
+\end{proof}
+
+This is the statement promised in \cref{sec:alg3}. Internal stability is the unimodularity of one matrix built from the factors of the plant and of the controller. A left factorization of $K(s)$ is unique up to a unimodular factor on the left. Replacing $(\Mt_c(s),\Nt_c(s))$ by $(\Lambda(s)^{-1}\Mt_c(s),\Lambda(s)^{-1}\Nt_c(s))$ makes $\Lambda(s)=I$.
+
+\begin{corollary}[Stabilizing controllers solve a Bezout equation {\cite[Cor.~5.1.8]{Vid11a}}]\label{cor:factorstab}
+$K(s)$ stabilizes $P(s)$ if and only if $K(s)$ has a left coprime factorization $K(s)=\Mt_c(s)^{-1}\Nt_c(s)$ with
+\begin{equation}\label{eq:ctrl-bezout}
+  \Mt_c(s)M(s)+\Nt_c(s)N(s)=I .
+\end{equation}
+In particular, the controller $K_0(s):=Y(s)^{-1}X(s)$ stabilizes $P(s)$ whenever $\det Y(s)\neq0$.
+\end{corollary}
+
+So the stabilizing controllers are exactly the solutions of one linear equation over $\RHinf$. This explains \cref{ex:siso-coprime,ex:mimo-coprime}, where $Y(s)^{-1}X(s)$ was the controller we had already found.
+
+\begin{corollary}[No unstable cancellations]\label{cor:nocancel}
+Let $P(s)$ and $K(s)$ be scalar, and let $K(s)$ stabilize $P(s)$. No pole of $P(s)$ in $\Cpe$ is a zero of $K(s)$, and no zero of $P(s)$ in $\Cpe$ is a pole of $K(s)$.
+\end{corollary}
+
+\begin{proof}
+$\Lambda(s)=\Mt_c(s)M(s)+\Nt_c(s)N(s)$ is a unit, so it has no zeros in $\Cpe$. At a pole $p\in\Cpe$ of $P(s)$ we have $M(p)=0$ by \cref{prop:factors-encode}. If $p$ were a zero of $K(s)$, then $\Nt_c(p)=0$, and $\Lambda(p)=0$. The second claim is the same argument with the roles of the factors exchanged.
+\end{proof}
+
+\section{The parameterization}
+
+The key lemma says that a stable $\Theta(s)$ acts on the double Bezout identity by a shear and leaves it intact.
+
+\begin{lemma}[The shear]\label{lem:shear}
+For $\Theta(s)\in\RHinf^{m\times p}$, define
+\begin{alignat*}{2}
+  X_\Theta(s) &:= X(s)+\Theta(s)\Mt(s), &\qquad \Xt_\Theta(s) &:= \Xt(s)+M(s)\Theta(s),\\
+  Y_\Theta(s) &:= Y(s)-\Theta(s)\Nt(s), & \Yt_\Theta(s) &:= \Yt(s)-N(s)\Theta(s) .
+\end{alignat*}
+Then
+\begin{equation*}
+  \underbrace{\begin{bmatrix} I & \Theta(s)\\ 0 & I\end{bmatrix}\begin{bmatrix} Y(s) & X(s)\\ -\Nt(s) & \Mt(s)\end{bmatrix}}_{\displaystyle\begin{bmatrix} Y_\Theta(s) & X_\Theta(s)\\ -\Nt(s) & \Mt(s)\end{bmatrix}}
+  \;\underbrace{\begin{bmatrix} M(s) & -\Xt(s)\\ N(s) & \Yt(s)\end{bmatrix}\begin{bmatrix} I & -\Theta(s)\\ 0 & I\end{bmatrix}}_{\displaystyle\begin{bmatrix} M(s) & -\Xt_\Theta(s)\\ N(s) & \Yt_\Theta(s)\end{bmatrix}}
+  = I .
+\end{equation*}
+So $(X_\Theta(s),Y_\Theta(s),\Xt_\Theta(s),\Yt_\Theta(s))$ satisfy the double Bezout identity, and all eight identities \eqref{eq:eight}. Moreover $\det Y_\Theta(s)$ equals $\det\Yt_\Theta(s)$ times a unit of $\RHinf$.
+\end{lemma}
+
+\begin{proof}
+The two shears are inverse to each other and sit between two matrices that are inverse to each other, so the product is $I$. Multiplying out the shears gives the displayed blocks. For the determinants, recall Jacobi's identity: if an invertible matrix $U(s)$ with square diagonal blocks has the inverse $\left[\begin{smallmatrix} E & F'\\ G'(s) & H'\end{smallmatrix}\right]$, then the upper-left block of $U(s)$ has determinant $\det U(s)\cdot\det H'$. Apply it to the unimodular matrix $U_\Theta(s):=\left[\begin{smallmatrix} Y_\Theta(s) & X_\Theta(s)\\ -\Nt(s) & \Mt(s)\end{smallmatrix}\right]$, whose inverse has lower-right block $\Yt_\Theta(s)$. It gives $\det Y_\Theta(s)=\det U_\Theta(s)\cdot\det\Yt_\Theta(s)$. Finally, $\det U_\Theta(s)=\det U_0(s)$ is a unit.
+\end{proof}
+
+\begin{theorem}[Youla--Kučera parameterization {\cite[Thm.~5.2.1]{Vid11a}, \cite[Thm.~12.17]{ZDG96}}]\label{thm:youla}
+The controllers that stabilize $P(s)$ are exactly
+\begin{equation}\label{eq:youla}
+\begin{aligned}
+  K_\Theta(s) &= \big(Y(s)-\Theta(s)\Nt(s)\big)^{-1}\big(X(s)+\Theta(s)\Mt(s)\big)\\
+              &= \big(\Xt(s)+M(s)\Theta(s)\big)\big(\Yt(s)-N(s)\Theta(s)\big)^{-1},
+\end{aligned}
+\end{equation}
+where $\Theta(s)$ ranges over the $\Theta(s)\in\RHinf^{m\times p}$ with $Y_\Theta(s)$ biproper. The left and right forms agree for each $\Theta(s)$, and $\Theta(s)\mapsto K_\Theta(s)$ is a bijection. The parameter of a stabilizing $K(s)$ is
+\begin{equation}\label{eq:theta-of-C}
+  \Theta(s) = \Nt_c(s)\Yt(s)-\Mt_c(s)\Xt(s),
+\end{equation}
+where $K(s)=\Mt_c(s)^{-1}\Nt_c(s)$ is the left factorization normalized by \eqref{eq:ctrl-bezout}.
+\end{theorem}
+
+\begin{proof}
+\emph{Every $K_\Theta(s)$ stabilizes.} By \cref{lem:shear}, $Y_\Theta(s) M(s)+X_\Theta(s) N(s)=I$. This also shows that $X_\Theta(s)$ and $Y_\Theta(s)$ are left coprime. Since $Y_\Theta(s)$ is biproper, $K_\Theta(s)$ is proper, and \cref{cor:factorstab} applies. The two forms in \eqref{eq:youla} agree by the identity $X_\Theta(s)\Yt_\Theta(s)=Y_\Theta(s)\Xt_\Theta(s)$ from \eqref{eq:eight}, together with the invertibility of $\Yt_\Theta(s)$ from \cref{lem:shear}.
+
+\emph{Every stabilizing $K(s)$ is some $K_\Theta(s)$.} By \cref{cor:factorstab}, $K(s)=\Mt_c(s)^{-1}\Nt_c(s)$ with
+\begin{equation*}
+  \begin{bmatrix}\Mt_c(s) & \Nt_c(s)\end{bmatrix}\begin{bmatrix} M(s)\\ N(s)\end{bmatrix}=I .
+\end{equation*}
+The row $\big[\,Y(s)\ \ X(s)\,\big]$ solves the same equation. So the difference
+\begin{equation*}
+  \begin{bmatrix}\Psi_1(s) & \Psi_2(s)\end{bmatrix} := \begin{bmatrix}\Mt_c(s)-Y(s) & \Nt_c(s)-X(s)\end{bmatrix}
+\end{equation*}
+annihilates $\left[\begin{smallmatrix} M(s)\\ N(s)\end{smallmatrix}\right]$. Multiply it on the right by the unimodular matrix $V(s):=\left[\begin{smallmatrix} M(s) & -\Xt(s)\\ N(s) & \Yt(s)\end{smallmatrix}\right]$:
+\begin{equation*}
+  \begin{bmatrix} \Psi_1(s) & \Psi_2(s)\end{bmatrix}V(s) = \begin{bmatrix} 0 & \Theta(s)\end{bmatrix},\qquad \Theta(s):=\Psi_2(s)\Yt(s)-\Psi_1(s)\Xt(s) .
+\end{equation*}
+Then $\big[\,\Psi_1(s)\ \ \Psi_2(s)\,\big]=\big[\,0\ \ \Theta(s)\,\big]V(s)^{-1}=\Theta(s)\big[\,{-\Nt(s)}\ \ \Mt(s)\,\big]$, so $\Mt_c(s)=Y_\Theta(s)$ and $\Nt_c(s)=X_\Theta(s)$. Since $Y(s)\Xt(s)=X(s)\Yt(s)$, this $\Theta(s)$ equals \eqref{eq:theta-of-C}. Finally, $Y_\Theta(s)=\Mt_c(s)$ is biproper: well-posedness makes $\Si(\infty)=M(\infty)\Mt_c(\infty)$ invertible.
+
+\emph{Bijection.} Suppose $K_{\Theta_1}(s)=K_{\Theta_2}(s)$. Both $\big[\,Y_{\Theta_i}(s)\ \ X_{\Theta_i}(s)\,\big]$ are left factorizations of the same controller, so they differ by a unimodular factor $W(s)$ on the left. Multiplying on the right by $\left[\begin{smallmatrix} M(s)\\ N(s)\end{smallmatrix}\right]$ gives $I=W(s)$. So $(\Theta_1(s)-\Theta_2(s))\big[\,{-\Nt(s)}\ \ \Mt(s)\,\big]=0$. This row has the right inverse $\left[\begin{smallmatrix}-\Xt(s)\\ \Yt(s)\end{smallmatrix}\right]$, so $\Theta_1(s)=\Theta_2(s)$.
+\end{proof}
+
+The condition that $Y_\Theta(s)$ be biproper excludes only a nowhere-dense set of parameters \cite[Cor.~5.2.5]{Vid11a}. For strictly proper plants it excludes nothing.
+
+\begin{corollary}[Strictly proper plants {\cite[Cor.~5.2.7]{Vid11a}}]
+If $P(s)$ is strictly proper, then every $\Theta(s)\in\RHinf$ gives a stabilizing controller, and every stabilizing controller is proper.
+\end{corollary}
+
+\begin{proof}
+$\Nt(\infty)=0$, so $Y_\Theta(\infty)=Y(\infty)$. Evaluating $Y(s)M(s)+X(s)N(s)=I$ at $\infty$ gives $Y(\infty)M(\infty)=I$. So $Y_\Theta(s)$ is biproper for every $\Theta(s)$.
+\end{proof}
+
+For a stable plant, take $N(s)=\Nt(s)=P(s)$, $M(s)=\Mt(s)=I$, $X(s)=\Xt(s)=0$, and $Y(s)=\Yt(s)=I$. Then \eqref{eq:youla} becomes $K(s)=\Theta(s)(I-P(s)\Theta(s))^{-1}$, and \cref{thm:youla} reduces to \cref{thm:stable-youla}. For a general plant, $\Theta(s)=0$ gives $K_0(s)=Y(s)^{-1}X(s)$. We call $K_0(s)$ the \emph{central controller}; every other stabilizing controller is a deviation from it, measured by $\Theta(s)$. By \cref{cor:central}, this is the observer-based controller when the factors come from a state-space model.
+
+\begin{remark}[History]
+The parameterization was found independently by Youla, Jabr, and Bongiorno \cite{YJB76a,YJB76b}, in the context of Wiener--Hopf design, and by Kučera \cite{Kuc75,Kuc79}, in the language of polynomial equations, with precursors in \cite{LNS71}; see \cite{Kuc11}. Desoer, Liu, Murray, and Saeks \cite{DLMS80} recast it in terms of rings, which is the form used here. The state-space formulas are due to Nett, Jacobson, and Balas \cite{NJB84}.
+\end{remark}
+
+\section{Every closed-loop map is affine in \texorpdfstring{$\Theta$}{Theta}}
+
+\begin{theorem}[The closed loop]\label{thm:closed-loop}
+For $K(s)=K_\Theta(s)$,
+\begin{equation}\label{eq:closed-loop}
+  \Hcl(s) = \begin{bmatrix} I & 0\\ 0 & 0\end{bmatrix}
+  + \begin{bmatrix} -N(s)\\ M(s)\end{bmatrix}\Big(\begin{bmatrix} X(s) & Y(s)\end{bmatrix} + \Theta(s)\begin{bmatrix}\Mt(s) & -\Nt(s)\end{bmatrix}\Big).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Apply \cref{thm:factorstab} with $\Mt_c(s)=Y_\Theta(s)$, $\Nt_c(s)=X_\Theta(s)$, and $\Lambda(s)=I$. Then
+\begin{align*}
+  \begin{bmatrix}\Nt_c(s) & \Mt_c(s)\end{bmatrix}
+  &= \begin{bmatrix} X(s)+\Theta(s)\Mt(s) & Y(s)-\Theta(s)\Nt(s)\end{bmatrix}\\
+  &= \begin{bmatrix} X(s) & Y(s)\end{bmatrix}+\Theta(s)\begin{bmatrix}\Mt(s) & -\Nt(s)\end{bmatrix}.
+\end{align*}
+\end{proof}
+
+Equation \eqref{eq:closed-loop} is the main formula of the book. The closed loop is a fixed matrix, determined by the central controller, plus the parameter multiplied by the fixed column $\left[\begin{smallmatrix}-N(s)\\ M(s)\end{smallmatrix}\right]$ on the left and the fixed row $\big[\,\Mt(s)\ \ {-\Nt(s)}\,\big]$ on the right. The column contains the right factors of the plant, and the row contains the left factors. For a stable plant it reduces to \eqref{eq:stable-H}.
+
+Reading off the blocks, and using \cref{lem:shear} for the second form of each, gives the gang of four in two dual forms.
+
+\begin{corollary}[The gang in $\Theta$]\label{cor:gang}
+For $K(s)=K_\Theta(s)$,
+\begin{equation*}
+\begin{aligned}
+  \So(s) &= I-N(s)X_\Theta(s) = \Yt_\Theta(s)\Mt(s), &\qquad \To(s) &= N(s)X_\Theta(s),\\
+  \Si(s) &= M(s)Y_\Theta(s), & \Ti(s) &= I-M(s)Y_\Theta(s) = \Xt_\Theta(s)\Nt(s),\\
+  P(s)\Si(s) &= N(s)Y_\Theta(s) = \Yt_\Theta(s)\Nt(s), & K(s)\So(s) &= M(s)X_\Theta(s) = \Xt_\Theta(s)\Mt(s) .
+\end{aligned}
+\end{equation*}
+\end{corollary}
+
+Each map has a fixed plant factor on one side and an affine function of $\Theta(s)$ on the other. The fixed factors are what $\Theta(s)$ cannot change (\cref{sec:interp}).
+
+\begin{corollary}[Reading $\Theta$ off the closed loop]\label{cor:read-theta}
+Let $\Hcl_0(s)$ denote \eqref{eq:closed-loop} at $\Theta(s)=0$. Then
+\begin{equation*}
+  \Theta(s) = \begin{bmatrix} -X(s) & Y(s)\end{bmatrix}\big(\Hcl(s)-\Hcl_0(s)\big)\begin{bmatrix}\Yt(s)\\ -\Xt(s)\end{bmatrix}.
+\end{equation*}
+\end{corollary}
+
+\begin{proof}
+$\big[{-X(s)}\ \ Y(s)\big]\left[\begin{smallmatrix}-N(s)\\ M(s)\end{smallmatrix}\right]=X(s)N(s)+Y(s)M(s)=I$, and $\big[\,\Mt(s)\ \ {-\Nt(s)}\,\big]\left[\begin{smallmatrix}\Yt(s)\\ -\Xt(s)\end{smallmatrix}\right]=\Mt(s)\Yt(s)+\Nt(s)\Xt(s)=I$.
+\end{proof}
+
+So $\Theta(s)$ is not a hidden internal variable. It is a closed-loop quantity, the deviation of the closed loop from the central design, with the plant factors stripped off on both sides.
+
+\begin{example}[SISO running plant]\label{ex:siso-youla}
+With the factors of \cref{ex:siso-coprime},
+\begin{gather*}
+  K_\Theta(s) = \frac{4+\Theta(s) M(s)}{Y(s)-\Theta(s) N(s)},\\
+\begin{alignedat}{2}
+  S(s) &= M(s)\big(Y(s)-\Theta(s) N(s)\big), &\qquad T(s) &= N(s)\big(4+\Theta(s) M(s)\big),\\
+  P(s)S(s) &= N(s)\big(Y(s)-\Theta(s) N(s)\big), & K(s)S(s) &= M(s)\big(4+\Theta(s) M(s)\big).
+\end{alignedat}
+\end{gather*}
+For instance, $\Theta(s)=-4$ gives the strictly proper controller $K(s)=8(s+1)/(s^2+4s+15)$. \Cref{fig:gang} shows the gang of four for three choices of $\Theta(s)$. The third, $\Theta_\star(s)=72.31-\frac{957.94}{s+1358.76}-\frac{2555.38}{s+36.68}$, was found by a numerical search to make the peak of $\abs S(s)$ small. Its peak is $3.12$. By \cref{thm:peak}, no stabilizing controller can push the peak below $3$. The price is visible in $\abs{K(s)S(s)}$, which is about $70$ at high frequency.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_gang_siso.pdf}
+\caption{The gang of four for the SISO running plant and three values of $\Theta(s)$. Every curve satisfies $S(1)=0$ and $T(2)=0$; these are invisible on the imaginary axis but fix the shape of each curve. The red line is the lower bound on $\norm S_\infty$ from \cref{thm:peak}.}
+\label{fig:gang}
+\end{figure}
+
+\section{\texorpdfstring{$\Theta$}{Theta} acts on a signal the loop cannot change}\label{sec:signal}
+
+For a stable plant, \cref{fig:imc} showed that $\Theta(s)$ acts on a residual that contains only disturbances. The same holds for every plant.
+
+\begin{theorem}[The signal form of the parameterization]\label{thm:signal-form}
+Define the \emph{residual}
+\begin{equation*}
+  \bs\nu := \Mt(s)\vb e+\Nt(s)\vb u .
+\end{equation*}
+\begin{enumerate}[label=(\alph*)]
+  \item For every controller, $\bs\nu=\Mt(s)\vb w-\Nt(s)\vb d$. The residual depends only on the exogenous signals.
+  \item $\vb u=K_\Theta(s)\vb e$ if and only if $Y(s)\vb u=X(s)\vb e+\Theta(s)\bs\nu$.
+  \item In the closed loop with $K_\Theta(s)$, the plant moves along its graph (\cref{prop:graph}) with latent signal
+  \begin{equation*}
+    \bs\zeta = X(s)\vb w+Y(s)\vb d+\Theta(s)\bs\nu,\qquad \vb u+\vb d=M(s)\bs\zeta,\qquad \vb y=N(s)\bs\zeta .
+  \end{equation*}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) From $\vb e=\vb w-P(s)(\vb u+\vb d)$ and $\Mt(s) P(s)=\Nt(s)$, we get $\Mt(s)\vb e=\Mt(s)\vb w-\Nt(s)\vb u-\Nt(s)\vb d$.
+
+(b) The equation $\big(Y(s)-\Theta(s)\Nt(s)\big)\vb u=\big(X(s)+\Theta(s)\Mt(s)\big)\vb e$ rearranges to
+\begin{equation*}
+  Y(s)\vb u-X(s)\vb e=\Theta(s)\big(\Mt(s)\vb e+\Nt(s)\vb u\big).
+\end{equation*}
+
+(c) By \eqref{eq:closed-loop}, $(\vb e,\vb u+\vb d)=(\vb w-N(s)\bs\zeta,\ M(s)\bs\zeta)$ with $\bs\zeta=X(s)\vb w+Y(s)\vb d+\Theta(s)(\Mt(s)\vb w-\Nt(s)\vb d)$. Use (a), and $\vb y=\vb w-\vb e$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \node (w) {$(\vb w,\vb d)$};
+  \node[blk,right=1.2cm of w,yshift=0.8cm] (XY) {$\begin{bmatrix} X(s) & Y(s)\end{bmatrix}$};
+  \node[blk,right=1.2cm of w,yshift=-0.8cm] (MN) {$\begin{bmatrix}\Mt(s) & -\Nt(s)\end{bmatrix}$};
+  \node[blk,right=1.0cm of MN] (Th) {$\Theta(s)$};
+  \node[sum,right=4.4cm of w] (sz) {};
+  \node[blk,right=1.0cm of sz] (G) {$\begin{bmatrix} M(s)\\ N(s)\end{bmatrix}$};
+  \node[right=1.0cm of G] (out) {$(\vb u+\vb d,\ \vb y)$};
+  \draw[sig] (w) |- (XY);
+  \draw[sig] (w) |- (MN);
+  \draw[sig] (MN) -- node[above] {$\bs\nu$} (Th);
+  \draw[sig] (XY) -| (sz);
+  \draw[sig] (Th) -| (sz);
+  \draw[sig] (sz) -- node[above] {$\bs\zeta$} (G);
+  \draw[sig] (G) -- (out);
+\end{tikzpicture}
+\caption{The closed loop of \cref{thm:signal-form}(c), drawn as an open-loop signal flow. The exogenous signals produce the residual $\bs\nu$ through a fixed stable filter. The parameter $\Theta(s)$ adds its output to the central design's latent signal. The plant's graph $(M(s),N(s))$ converts the latent signal into the plant's input and output. No path returns from the output to $\Theta(s)$.}
+\label{fig:signal-flow}
+\end{figure}
+
+\Cref{fig:signal-flow} explains the parameterization in one picture. The feedback loop has disappeared. What remains is a cascade of stable systems, and $\Theta(s)$ sits in a branch that runs open loop. A cascade is affine in each of its stages, which is \cref{thm:closed-loop}. It is stable exactly when each stage is stable, which is why every stable $\Theta(s)$ gives a stabilizing controller.
+
+The residual $\bs\nu$ is the part of the measurement that the nominal model cannot explain. Part (a) says that the controller cannot change it, because $\Mt(s)\vb e+\Nt(s)\vb u$ annihilates every pair $(\vb u,-\vb e)$ that is consistent with the plant. For a stable plant, $\Mt(s)=I$ and $\Nt(s)=P(s)$, and $\bs\nu=\vb e+P(s)\vb u$ is the internal-model residual \eqref{eq:imc-residual}. For an unstable plant, the residual is filtered by $\Mt(s)$, which removes the unstable dynamics before $\Theta(s)$ sees them. In the time domain, $\bs\nu$ is the observer's output error (\cref{sec:time}).
+
+\section{What \texorpdfstring{$\Theta$}{Theta} cannot change}\label{sec:interp}
+
+The fixed factors in \cref{cor:gang} pin down the closed loop at the plant's unstable poles and zeros.
+
+\begin{theorem}[Interpolation constraints]\label{thm:interp}
+Let $K(s)$ stabilize $P(s)$.
+\begin{enumerate}[label=(\alph*)]
+  \item If $p\in\Cpe$ and $\Mt(p)\bs\xi=0$, then $\So(p)\bs\xi=0$ and $\To(p)\bs\xi=\bs\xi$.
+  \item If $z\in\Cpe$ and $\bs\eta^*N(z)=0$, then $\bs\eta^*\To(z)=0$ and $\bs\eta^*\So(z)=\bs\eta^*$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By \cref{cor:gang}, $\So(s)=\Yt_\Theta(s)\Mt(s)$ and $\To(s)=N(s)X_\Theta(s)$. Evaluate at $p$ and $z$. Both $\Yt_\Theta(s)$ and $X_\Theta(s)$ are analytic in $\Cpe$, and $\To(s)=I-\So(s)$.
+\end{proof}
+
+By \cref{thm:coprime-mimo}, the points $p$ in (a) are exactly the unstable poles of $P(s)$. If $P(s)$ is square, the points $z$ in (b) that are not poles are exactly its nonminimum-phase zeros, because there $M(z)$ is invertible and $P(z)=N(z)M(z)^{-1}$. For a scalar plant the theorem reads
+\begin{alignat*}{2}
+  S(p)&=0,\quad T(p)=1 &\qquad&\text{at each unstable pole }p,\\
+  T(z)&=0,\quad S(z)=1 &&\text{at each nonminimum-phase zero }z .
+\end{alignat*}
+At an unstable pole, the loop transfer function $P(s)K(s)$ has a pole that no stabilizing $K(s)$ can cancel (\cref{cor:nocancel}), so $S(s)=1/(1+P(s)K(s))$ vanishes there. At a nonminimum-phase zero, the loop has no effect at all. No choice of $\Theta(s)$ moves these values. \Cref{ch:design} turns them into bounds on the imaginary axis, where they become hard limits on performance.
+
+\begin{example}[The running plants]
+For the SISO plant, $S(1)=0$, $T(2)=0$, $S(2)=1$, and $T(1)=1$ for every $\Theta(s)$. For the $2\times2$ plant, $\Mt(1)(1,1)\T=0$ and $(-1,1)N(2)=0$ by \cref{ex:mimo-coprime}. So every stabilizing controller gives
+\begin{equation*}
+  \So(1)\begin{bmatrix}1\\1\end{bmatrix}=0,\qquad \begin{bmatrix}-1&1\end{bmatrix}\To(2)=0 .
+\end{equation*}
+For $K_0(s)=\operatorname{diag}(2,0)$, $\So(1)=\left[\begin{smallmatrix}0&0\\-1&1\end{smallmatrix}\right]$ and $\To(2)=\left[\begin{smallmatrix}2/3&0\\2/3&0\end{smallmatrix}\right]$, as the theorem predicts. The theorem fixes $\So(1)$ only on the vector $(1,1)\T$ and $\To(2)$ only against $(-1,1)$. Elsewhere the loop is free.
+\end{example}
+
+\section{Two degrees of freedom}\label{sec:2dof}
+
+In a one-degree-of-freedom loop, the reference reaches the controller only through the error. A general \emph{two-degree-of-freedom} controller treats the reference and the measurement separately:
+\begin{equation*}
+  \vb u = K_r(s)\vb r - K_y(s)(\vb y+\vb n),
+\end{equation*}
+with two independent transfer matrices $K_r(s)$ and $K_y(s)$. The one-degree-of-freedom loop is $K_r(s)=K_y(s)=K(s)$.
+
+\begin{theorem}[Two-parameter controllers {\cite[Thm.~5.6.3]{Vid11a}}]\label{thm:2dof}
+The internally stabilizing two-degree-of-freedom controllers are
+\begin{equation*}
+  \big[\,K_r(s)\ \ K_y(s)\,\big] = Y_\Theta(s)^{-1}\big[\,\Theta_r(s)\ \ X_\Theta(s)\,\big],
+\end{equation*}
+with $\Theta(s),\Theta_r(s)\in\RHinf^{m\times p}$ and $Y_\Theta(s)$ biproper. The responses to disturbances and noise are those of $K_\Theta(s)$, given in \cref{cor:gang}. The responses to the reference are
+\begin{equation*}
+  \vb y = N(s)\Theta_r(s)\vb r,\qquad \vb u = M(s)\Theta_r(s)\vb r .
+\end{equation*}
+\end{theorem}
+
+\begin{proof}
+Internal stability of a two-parameter loop is \cite[Lemma~5.6.1, Thm.~5.6.3]{Vid11a}. It depends only on $K_y(s)$, which must be some $K_\Theta(s)$, and it places no constraint on $\Theta_r(s)$ beyond stability. For the reference maps, set $\vb d=\vb n=0$ and $\vb y=N(s)M(s)^{-1}\vb u$. Then $Y_\Theta(s)\vb u=\Theta_r(s)\vb r-X_\Theta(s) N(s)M(s)^{-1}\vb u$, that is, $(Y_\Theta(s) M(s)+X_\Theta(s) N(s))M(s)^{-1}\vb u=\Theta_r(s)\vb r$. By \cref{lem:shear} the bracket is $I$, so $\vb u=M(s)\Theta_r(s)\vb r$ and $\vb y=N(s)\Theta_r(s)\vb r$.
+\end{proof}
+
+The closed loop now has six distinct maps: the gang of four, plus the maps $N(s)\Theta_r(s)$ and $M(s)\Theta_r(s)$ from the reference. Together they form the \emph{gang of six} \cite{AM08}. The two parameters separate them. The feedback parameter $\Theta(s)$ shapes the gang of four. The reference parameter $\Theta_r(s)$ shapes the reference response, and the reference response $N(s)\Theta_r(s)$ can be any stable multiple of $N(s)$. Unstable poles constrain the feedback, but not the reference response. Nonminimum-phase zeros constrain both, because $N(s)$ appears in both.
+
+\section{The time-domain picture}\label{sec:time}
+
+We now read the parameterization in state space. Use the factors of \cref{thm:ss-dbz}, and take $\vb r=0$, so that $\vb e=-(\vb y+\vb n)$.
+
+\begin{theorem}[Observer form {\cite[Thm.~12.8]{ZDG96}}]\label{thm:observer-form}
+The controller $K_\Theta(s)$ is
+\begin{equation*}
+\begin{aligned}
+  \dot{\hat{\vb x}} &= A\hat{\vb x}+B\vb u+L\bs\varepsilon,\\
+  \vb u &= -F\hat{\vb x}-\Theta(s)\bs\varepsilon,
+\end{aligned}
+\qquad\text{where}\qquad \bs\varepsilon := \vb y+\vb n-C\hat{\vb x}.
+\end{equation*}
+\end{theorem}
+
+\begin{proof}
+The observer gives $\hat{\vb x}=(sI-A_L)^{-1}\big(B\vb u+L(\vb y+\vb n)\big)$, so $\bs\varepsilon=\Mt(s)(\vb y+\vb n)-\Nt(s)\vb u=-\bs\nu$. Also $Y(s)\vb u-X(s)\vb e=\vb u+F(sI-A_L)^{-1}\big(B\vb u+L(\vb y+\vb n)\big)=\vb u+F\hat{\vb x}$. By \cref{thm:signal-form}(b), $\vb u=K_\Theta(s)\vb e$ if and only if $\vb u+F\hat{\vb x}=\Theta(s)\bs\nu=-\Theta(s)\bs\varepsilon$.
+\end{proof}
+
+The controller is an observer with state feedback, plus one extra block. The observer's output error $\bs\varepsilon$ is the residual of \cref{thm:signal-form}, up to sign. The parameter $\Theta(s)$ filters it and adds the result to the state-feedback command. With $\Theta(s)=0$ we recover the central controller of \cref{cor:central}. The order of $K_\Theta(s)$ is at most $n$ plus the McMillan degree of $\Theta(s)$. In Part II, where $F$ and $L$ are the LQR and Kalman gains, $\bs\varepsilon$ becomes the Kalman filter's innovation.
+
+\section{The algebraic view}
+
+\Cref{cor:factorstab} says that the stabilizing controllers correspond to the solutions $\big[\,\Mt_c(s)\ \ \Nt_c(s)\,\big]$ of the linear equation
+\begin{equation*}
+  \big[\,\Mt_c(s)\ \ \Nt_c(s)\,\big]\begin{bmatrix} M(s)\\ N(s)\end{bmatrix}=I
+\end{equation*}
+over the ring $\RHinf$. Kučera calls this a Diophantine equation \cite{Kuc79}. Its solution set is a coset: one particular solution $\big[\,Y(s)\ \ X(s)\,\big]$ plus the left annihilator of $\left[\begin{smallmatrix} M(s)\\ N(s)\end{smallmatrix}\right]$. The proof of \cref{thm:youla} shows that this annihilator is the free module
+\begin{equation*}
+  \RHinf^{m\times p}\cdot\big[\,{-\Nt(s)}\ \ \Mt(s)\,\big],
+\end{equation*}
+freely generated by the rows of the left factors. The parameter $\Theta(s)$ is the coordinate in this free module. That is the whole content of the parameterization.
+
+\Cref{lem:shear} gives a second reading. The unimodular matrices whose first block column is $\left[\begin{smallmatrix} M(s)\\ N(s)\end{smallmatrix}\right]$ and whose inverse has second block row $\big[\,{-\Nt(s)}\ \ \Mt(s)\,\big]$ are exactly $V(s)\left[\begin{smallmatrix} I & -\Theta(s)\\ 0 & I\end{smallmatrix}\right]$, for $\Theta(s)\in\RHinf^{m\times p}$. So the additive group of $\RHinf^{m\times p}$ acts freely and transitively on these completions by shears. Stabilizing controllers are completions, and $\Theta(s)$ labels them.
+
+The closed loop \eqref{eq:closed-loop} lies in the affine set
+\begin{equation*}
+  \Hcl_0(s)+\begin{bmatrix} -N(s)\\ M(s)\end{bmatrix}\RHinf^{m\times p}\begin{bmatrix}\Mt(s) & -\Nt(s)\end{bmatrix}.
+\end{equation*}
+The set of stabilizing controllers is not convex, but the set of closed loops it produces is affine. \Cref{ch:design} exploits this.
+

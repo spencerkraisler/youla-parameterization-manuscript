@@ -1,0 +1,118 @@
+\chapter{Robustness and the Price of \texorpdfstring{$\Theta$}{Theta}}\label{ch:lqg-robust}
+
+LQR has guaranteed margins (\cref{cor:lqr-margins}), and LQG does not. This chapter uses the Youla parameter to say where the margins go and what it costs to get them back. Two facts from earlier chapters do the work. The input sensitivity is $\Si(s)=M(s)Y_\Theta(s)$ (\cref{cor:gang}), and the LQG cost is $J_\star+\norm{R^{1/2}\Theta V^{1/2}}_2^2$ (\cref{thm:lqg-cost}). The first says the margins are lost in the observer factor $Y(s)$. The second makes the cost of recovering them a convex quantity.
+
+\section{Doyle's example}\label{sec:doyle}
+
+\begin{example}[No guaranteed margins {\cite{Doy78}}]\label{ex:doyle}
+Take
+\begin{equation*}
+  A=\begin{bmatrix} 1 & 1\\ 0 & 1\end{bmatrix},\qquad B=\begin{bmatrix} 0\\ 1\end{bmatrix},\qquad C=\begin{bmatrix} 1 & 0\end{bmatrix},\qquad P(s)=\frac{1}{(s-1)^2},
+\end{equation*}
+with weights and intensities
+\begin{equation*}
+  Q=W=q\begin{bmatrix} 1 & 1\\ 1 & 1\end{bmatrix},\qquad R=V=1,\qquad q>0 .
+\end{equation*}
+The Riccati equations \eqref{eq:riccati} can be solved by hand. The gains are
+\begin{equation*}
+  F=f\begin{bmatrix} 1 & 1\end{bmatrix},\qquad L=f\begin{bmatrix} 1\\ 1\end{bmatrix},\qquad f=2+\sqrt{4+q}\, .
+\end{equation*}
+Break the loop at the plant input and insert a real gain $k$, so that the plant becomes $kP(s)$. Let $[k_-,k_+]$ be the largest interval containing $k=1$ on which the LQG loop stays stable. The table lists it, together with $\norm{\Ti}_\infty$ and $\norm{Y}_\infty$.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{rrrrrc}
+  $q$ & $f$ & $J_\star$ & $\norm{Y}_\infty$ & $\norm{\Ti}_\infty$ & $[k_-,k_+]$\\ \hline
+  $1$ & $4.24$ & $401.2$ & $18.9$ & $17.9$ & $[0.921,\ 1.056]$\\
+  $10$ & $5.74$ & $1233.5$ & $34.0$ & $33.0$ & $[0.914,\ 1.030]$\\
+  $100$ & $12.20$ & $15173.9$ & $149.8$ & $148.8$ & $[0.938,\ 1.007]$
+\end{tabular}
+\end{center}
+LQR with the same $Q$ and $R$ tolerates every $k\in[\tfrac12,\infty)$. The LQG controller tolerates less than $1\%$ gain increase at $q=100$, and $k_+\to1$ as $q\to\infty$ \cite{Doy78}.
+\end{example}
+
+The upper limit $k_+$ is close to $1+1/\norm{\Ti}_\infty$. This is no accident. For a single-input single-output plant, $kP(s)=\big(1+\delta\big)P(s)$ with $\delta=k-1$, so \cref{thm:robust}(b) guarantees stability whenever
+\begin{equation}\label{eq:gain-interval}
+  \abs{k-1}<\frac{1}{\norm{\Ti}_\infty} .
+\end{equation}
+A large peak of $\Ti(s)$ is therefore the obstruction, and we now find where it comes from.
+
+\section{Where the margins go}
+
+\begin{proposition}[The LQR sensitivity is a coprime factor]\label{prop:lqr-sens}
+Let $L_F(s):=F(sI-A)^{-1}B$ be the LQR loop, broken at the plant input. Then
+\begin{equation}\label{eq:M-lqr}
+  M(s)=\big(I+L_F(s)\big)^{-1}.
+\end{equation}
+For every stabilizing controller $K_\Theta(s)$,
+\begin{equation}\label{eq:Si-factored}
+  \Si(s)=M(s)\,Y_\Theta(s),\qquad Y_\Theta(s)=Y(s)-\Theta(s)\Nt(s).
+\end{equation}
+For a single input, $\abs{M(j\omega)}\le1$ for all $\omega$.
+\end{proposition}
+
+\begin{proof}
+Write $\Phi(s):=(sI-A)^{-1}$. The resolvent identity gives $\Phi-\Phi_F=-\Phi_FBF\Phi$. By \cref{thm:ss-dbz}, $M=I-F\Phi_FB$, so
+\begin{equation*}
+  M(I+F\Phi B)=I+F\Phi B-F\Phi_FB-F\Phi_FBF\Phi B=I+F\big(\Phi-\Phi_F-\Phi_FBF\Phi\big)B=I .
+\end{equation*}
+This proves \eqref{eq:M-lqr}. \Cref{eq:Si-factored} is \cref{cor:gang}. For a single input, the Kalman equality of \cref{cor:lqr-margins} gives $R\abs{1+L_F(j\omega)}^2\ge R$, so $\abs{M(j\omega)}\le1$.
+\end{proof}
+
+\Cref{eq:Si-factored} splits the input sensitivity of any controller into two factors. The factor $M(s)$ is the sensitivity of the LQR loop. It is fixed by $F$, and it is small. The factor $Y_\Theta(s)$ is the price of not measuring the state. For the LQG controller, $\Theta(s)=0$ and
+\begin{equation*}
+  \Si(s)=M(s)\,Y(s),\qquad Y(s)=I+F(sI-A_L)^{-1}B .
+\end{equation*}
+Nothing bounds $Y(s)$. It involves the product of the control gain $F$ and the filter resolvent, and both grow with $q$ in \cref{ex:doyle}. The table shows $\norm{Y}_\infty$ tracking $\norm{\Ti}_\infty=\norm{I-MY}_\infty$ almost exactly. The guaranteed margins of LQR are still present in $M(s)$. The observer factor $Y(s)$ destroys them.
+
+\begin{remark}[Loop transfer recovery]
+The classical fix, loop transfer recovery \cite{DS79}, keeps $\Theta(s)=0$ and changes the filter. It adds fictitious process noise at the plant input, which moves the center $K_0(s)$ so that $Y(s)\to I$, and hence $\Si(s)\to M(s)$. This works when $P(s)$ has no zeros in $\Cpe$. The cost is that the controller is no longer optimal for the true noise. The approach below keeps the center at the LQG controller and moves $\Theta(s)$ instead. Its cost is then exactly $\norm{R^{1/2}\Theta V^{1/2}}_2^2$.
+\end{remark}
+
+\section{The trade-off is convex}
+
+By \cref{cor:gang}, $\Ti(s)=\Xt_\Theta(s)\Nt(s)=\Xt(s)\Nt(s)+M(s)\Theta(s)\Nt(s)$. This is affine in $\Theta(s)$. By \cref{thm:lqg-cost}, the extra cost $J-J_\star$ is a squared $\mathcal H_2$ norm of a linear function of $\Theta(s)$. Both are convex in $\Theta(s)$.
+
+\begin{theorem}[The cost of robustness]\label{thm:tradeoff}
+For $\rho\ge0$, let
+\begin{equation*}
+  \varphi(\rho):=\inf\big\{\norm{\Ti}_\infty : K(s)\text{ stabilizes }P(s),\ J(K)\le J_\star+\rho\big\}.
+\end{equation*}
+Then
+\begin{equation}\label{eq:tradeoff}
+  \varphi(\rho)=\inf_{\Theta(s)}\ \big\|\Xt\Nt+M\Theta\Nt\big\|_\infty\quad\text{subject to}\quad \norm{R^{1/2}\Theta V^{1/2}}_2^2\le\rho,
+\end{equation}
+where $\Theta(s)$ ranges over the strictly proper elements of $\RHinf^{m\times p}$. The function $\varphi$ is convex and nonincreasing, and $\varphi(0)$ is $\norm{\Ti}_\infty$ of the LQG controller. If $P(s)$ is single-input single-output and has a pole $p\in\Cpe$, then $\varphi(\rho)\ge1$ for every $\rho$.
+\end{theorem}
+
+\begin{proof}
+By \cref{thm:youla}, the stabilizing controllers are the $K_\Theta(s)$. By \cref{thm:lqg-cost}, $J(K_\Theta)$ is finite exactly when $\Theta(s)$ is strictly proper, and then $J(K_\Theta)\le J_\star+\rho$ is the constraint in \eqref{eq:tradeoff}. This proves \eqref{eq:tradeoff}.
+
+The constraint set grows with $\rho$, so $\varphi$ is nonincreasing. For convexity, let $\rho_1,\rho_2\ge0$, let $\Theta_1(s)$ and $\Theta_2(s)$ be feasible for them, and let $t\in[0,1]$. The squared norm is convex, so $\Theta:=t\Theta_1+(1-t)\Theta_2$ is feasible for $t\rho_1+(1-t)\rho_2$. The objective is a norm of an affine function, so its value at $\Theta$ is at most $t$ times its value at $\Theta_1$ plus $1-t$ times its value at $\Theta_2$. Taking infima gives $\varphi\big(t\rho_1+(1-t)\rho_2\big)\le t\varphi(\rho_1)+(1-t)\varphi(\rho_2)$. At $\rho=0$, the constraint forces $\Theta(s)=0$.
+
+For the bound, $\Ti(s)=N(s)X_\Theta(s)$ in the single-input single-output case. Since $P(s)=N(s)/M(s)$ and $N(p)$ is finite, $M(p)=0$. The Bezout identity $X_\Theta N+Y_\Theta M=1$ at $s=p$ then gives $\Ti(p)=1$. By the maximum modulus principle, $\norm{\Ti}_\infty\ge\abs{\Ti(p)}=1$.
+\end{proof}
+
+The graph of $\varphi$ is the exact trade-off between optimality and robustness. A point on it says: no stabilizing controller with cost at most $J_\star+\rho$ has a smaller peak. Convexity means that the first small increase of cost buys the most robustness.
+
+\section{The trade-off for Doyle's example}
+
+We compute $\varphi$ for \cref{ex:doyle} with $q=100$. Here $R=V=1$, so the constraint is $\norm{\Theta}_2^2\le\rho$. Expand $\Theta(s)$ in an orthonormal basis of $\RHtwo$,
+\begin{equation*}
+  \Theta(s)=\sum_{k=1}^{24}\theta_k\,\phi_k(s),\qquad \phi_k(s)=\frac{\sqrt{2p_k}}{s+p_k}\prod_{j<k}\frac{s-p_j}{s+p_j},
+\end{equation*}
+with real poles $p_k$ spaced logarithmically from $10^{-1.5}$ to $10^{2}$. These are the Takenaka--Malmquist functions. They are orthonormal, so $\norm{\Theta}_2^2=\abs{\theta}^2$. Each $\phi_k(s)$ is strictly proper. Imposing the peak bound on a grid of frequencies turns \eqref{eq:tradeoff} into a second-order cone program in $\theta\in\R^{24}$. A finite basis can only overestimate $\varphi$, so the computed curve is an upper bound.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_doyle_pareto.pdf}
+\caption{The trade-off of \cref{thm:tradeoff} for \cref{ex:doyle} with $q=100$. (a) The smallest peak of $\Ti(s)$ for a given cost. The dotted line is the lower bound $\varphi\ge1$. (b) The exact gain interval $[k_-,k_+]$ of the optimal controllers, and the small-gain guarantee \eqref{eq:gain-interval}.}
+\label{fig:doyle-pareto}
+\end{figure}
+
+\Cref{fig:doyle-pareto} shows the result. Three features stand out.
+\begin{itemize}
+  \item The curve is steep near $J_\star$. A $1\%$ increase of cost lowers the peak from $148.8$ to $83.9$. A $20\%$ increase lowers it to $17.0$, and doubling the cost lowers it to $3.4$.
+  \item The small-gain guarantee is nearly exact. Along the whole curve, $k_+$ agrees with $1+1/\norm{\Ti}_\infty$ to the plotted accuracy. So minimizing the peak of $\Ti(s)$ is the right objective for the gain margin.
+  \item Recovering the LQR margins is expensive. At $J=4J_\star$, the interval is $[0.49,\,1.51]$. Its lower end has reached the LQR value $\tfrac12$, but its upper end is far from $\infty$.
+\end{itemize}
+For every computed controller, a direct Lyapunov computation of the closed-loop cost agrees with $J_\star+\abs{\theta}^2$ to five digits. This is \cref{thm:lqg-cost} again, now for $24$-th order $\Theta(s)$.

@@ -1,0 +1,182 @@
+\chapter{The Feedback Loop}\label{ch:loop}
+
+
+This chapter sets up the loop that the whole book studies. We name its signals, write its equations as one $2\times2$ block system, and solve that system. Every closed-loop map is built from four transfer matrices, the gang of four. The block system will also give us the definition of internal stability in \cref{ch:stability}.
+
+\section{The loop and its signals}
+
+\Cref{fig:loop} shows the loop.
+
+\begin{standing}
+The plant $P(s)\in\Rs^{p\times m}$ is proper. It has $m$ inputs, $p$ outputs, and McMillan degree $n$.
+\end{standing}
+
+The controller $K(s)\in\Rs^{m\times p}$ is proper and is to be designed. The signals are:
+\begin{itemize}[nosep]
+  \item the reference $\vb r$ and the error $\vb e$;
+  \item the controller output $\vb u$, the input disturbance $\vb d$, and the plant input $\vb u+\vb d$;
+  \item the plant output $\vb y$, the measurement noise $\vb n$, and the measured output $\vb y+\vb n$.
+\end{itemize}
+The exogenous signals are $\vb r$, $\vb d$, and $\vb n$. The loop equations are
+\begin{equation}\label{eq:loop-signals}
+  \vb e = \vb r-(\vb y+\vb n),\qquad
+  \vb u = K(s)\vb e,\qquad
+  \vb y = P(s)(\vb u+\vb d).
+\end{equation}
+The feedback is negative. The controller sees the reference only through the error. We call such a loop a \emph{one-degree-of-freedom} loop. \Cref{sec:2dof} lets the reference enter the controller separately.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=1.3cm,>=Stealth]
+  \node (r) {$\vb r$};
+  \node[sum,right=1.0cm of r] (s1) {};
+  \node[blk,right=1.1cm of s1] (C) {$K(s)$};
+  \node[sum,right=1.1cm of C] (s2) {};
+  \node[blk,right=1.3cm of s2] (P) {$P(s)$};
+  \node[sum,right=1.1cm of P] (s3) {};
+  \node[right=1.2cm of s3] (out) {$\vb y+\vb n$};
+  \node[above=0.7cm of s2] (d) {$\vb d$};
+  \node[above=0.7cm of s3] (n) {$\vb n$};
+  \draw[sig] (r) -- (s1);
+  \draw[sig] (s1) -- node[above] {$\vb e$} (C);
+  \draw[sig] (C) -- node[above] {$\vb u$} (s2);
+  \draw[sig] (s2) -- node[above] {$\vb u+\vb d$} (P);
+  \draw[sig] (P) -- node[above] {$\vb y$} (s3);
+  \draw[sig] (s3) -- coordinate[pos=0.4](tap) (out);
+  \draw[sig] (d) -- (s2);
+  \draw[sig] (n) -- (s3);
+  \draw[sig] (tap) -- ++(0,-1.0) -| node[pos=0.95,left] {$-$} (s1);
+\end{tikzpicture}
+\caption{The feedback loop. All summing junctions add, except where a minus sign is shown.}
+\label{fig:loop}
+\end{figure}
+
+It is convenient to collect the two signals that enter the summing junction before $K(s)$ into one:
+\begin{equation*}
+  \vb w := \vb r-\vb n .
+\end{equation*}
+The loop sees the reference and the noise only through $\vb w$. This is why reference tracking and noise rejection compete in a one-degree-of-freedom loop.
+
+\section{The loop as one block equation}
+
+Eliminate $\vb y$ from \eqref{eq:loop-signals}. The error is $\vb e=\vb w-P(s)(\vb u+\vb d)$, and the plant input is $\vb u+\vb d=K(s)\vb e+\vb d$. In block form,
+\begin{equation}\label{eq:loop-block}
+  \begin{bmatrix} I & P(s)\\ -K(s) & I\end{bmatrix}
+  \begin{bmatrix}\vb e\\ \vb u+\vb d\end{bmatrix}
+  =
+  \begin{bmatrix}\vb w\\ \vb d\end{bmatrix}.
+\end{equation}
+Everything about the loop is in the matrix on the left. Its two off-diagonal blocks are the two systems, and its diagonal blocks are identities. Notice the symmetry: exchanging the roles of $P(s)$ and $K(s)$ exchanges the roles of $(\vb e,\vb w)$ and $(\vb u+\vb d,\vb d)$, up to a sign.
+
+\begin{definition}[Well-posedness]
+The loop is \emph{well-posed} if the matrix in \eqref{eq:loop-block} has an inverse whose entries are proper.
+\end{definition}
+
+A loop that is not well-posed has an improper closed-loop map. Physically, some signal would have to differentiate a disturbance.
+
+\begin{lemma}[Well-posedness test {\cite[Lemma~5.1]{ZDG96}}]\label{lem:wellposed}
+The loop is well-posed if and only if $\det\big(I+P(\infty)K(\infty)\big)\neq0$. In particular, it is well-posed whenever $P(s)$ or $K(s)$ is strictly proper.
+\end{lemma}
+
+\begin{proof}
+Multiply on the left by an invertible constant matrix:
+\begin{equation*}
+  \begin{bmatrix} I & 0\\ K(s) & I\end{bmatrix}\begin{bmatrix} I & P(s)\\ -K(s) & I\end{bmatrix}
+  = \begin{bmatrix} I & P(s)\\ 0 & I+K(s)P(s)\end{bmatrix}.
+\end{equation*}
+Hence the matrix in \eqref{eq:loop-block} is invertible exactly when $I+K(s)P(s)$ is, and its inverse is proper exactly when $(I+K(s)P(s))^{-1}$ is proper. The inverse of a proper square matrix is proper if and only if the matrix is biproper, that is, if and only if $\det(I+K(\infty)P(\infty))\neq0$. Finally, $\det(I+K(s)P(s))=\det(I+P(s)K(s))$.
+\end{proof}
+
+\section{The closed-loop maps}
+
+Define the output and input sensitivities and complementary sensitivities
+\begin{alignat*}{2}
+  \So(s) &:= (I+P(s)K(s))^{-1}, &\qquad \To(s) &:= I-\So(s),\\
+  \Si(s) &:= (I+K(s)P(s))^{-1}, & \Ti(s) &:= I-\Si(s) .
+\end{alignat*}
+They satisfy $\To(s)=P(s)K(s)\So(s)$ and $\Ti(s)=K(s)P(s)\Si(s)$. They also satisfy the \emph{push-through identities}
+\begin{equation}\label{eq:pushthrough}
+  P(s)\Si(s) = \So(s) P(s),\quad K(s)\So(s) = \Si(s) K(s),
+\end{equation}
+which follow from $\big(I+P(s)K(s)\big)P(s)=P(s)\big(I+K(s)P(s)\big)$ and the same identity with $P(s)$ and $K(s)$ exchanged.
+
+\begin{proposition}[The loop matrix]\label{prop:H}
+If the loop is well-posed, then
+\begin{equation*}
+  \Hcl(s) := \begin{bmatrix} I & P(s)\\ -K(s) & I\end{bmatrix}^{-1}
+  = \begin{bmatrix} \So(s) & -P(s)\Si(s)\\ K(s)\So(s) & \Si(s)\end{bmatrix},
+\end{equation*}
+and $\Hcl(s)$ maps $(\vb w,\vb d)$ to $(\vb e,\vb u+\vb d)$. We call $\Hcl(s)$ the \emph{loop matrix}. It depends on $P(s)$ and $K(s)$, but we do not show this in the notation.
+\end{proposition}
+
+\begin{proof}
+Multiply. The $(1,1)$ block is $\So(s)+P(s)K(s)\So(s)=(I+P(s)K(s))\So(s)=I$. The $(1,2)$ block is $-P(s)\Si(s)+P(s)\Si(s)=0$. The $(2,1)$ block is $-K(s)\So(s)+K(s)\So(s)=0$. The $(2,2)$ block is $K(s)P(s)\Si(s)+\Si(s)=I$.
+\end{proof}
+
+All other closed-loop maps follow from $\Hcl(s)$. Since $\vb u=(\vb u+\vb d)-\vb d$ and $\vb y=\vb w-\vb e$,
+\begin{equation}\label{eq:all-maps}
+\begin{aligned}
+  \vb y &= \To(s)\vb r + P(s)\Si(s)\,\vb d - \To(s)\vb n,\\
+  \vb u &= K(s)\So(s)\vb r - \Ti(s)\,\vb d - K(s)\So(s)\vb n,\\
+  \vb e &= \So(s)\vb r - P(s)\Si(s)\,\vb d - \So(s)\vb n .
+\end{aligned}
+\end{equation}
+
+\section{The gang of four}
+
+For a single-input single-output loop, $\So(s)=\Si(s)=:S(s)$ and $\To(s)=\Ti(s)=:T(s)$. The maps in \eqref{eq:all-maps} are then four distinct transfer functions:
+\begin{alignat*}{2}
+  S(s)&=\frac{1}{1+P(s)K(s)}, &\qquad T(s)&=\frac{P(s)K(s)}{1+P(s)K(s)},\\[1ex]
+  P(s)S(s)&=\frac{P(s)}{1+P(s)K(s)}, & K(s)S(s)&=\frac{K(s)}{1+P(s)K(s)} .
+\end{alignat*}
+This is the \emph{gang of four} \cite{AM08}. It describes how the loop responds to references, disturbances, and noise, and the controller $K(s)$ shapes all four. When the reference is given its own path into the controller, two more maps appear, and the six together are the \emph{gang of six} (\cref{sec:2dof}).
+
+For a $2\times2$ or larger plant, $\So(s)\neq\Si(s)$ in general, because matrices do not commute. The gang of four becomes $\So(s)$, $P(s)\Si(s)$, $K(s)\So(s)$, and $\Si(s)$. These are exactly the four blocks of $\Hcl(s)$. The complementary maps $\To(s)$ and $\Ti(s)$ follow from them.
+
+\section{What the maps mean at each frequency}
+
+Fix a frequency $\omega$ and think of a single-input single-output loop.
+\begin{itemize}
+  \item Without feedback, the disturbance reaches the output as $P(s)\vb d$. With feedback, it reaches it as $P(s)S(s)\vb d=S(s)\cdot P(s)\vb d$. So $\abs{S(j\omega)}$ is the factor by which feedback reduces the effect of a disturbance at frequency $\omega$.
+  \item Noise reaches the output as $-T(s)\vb n$. So $\abs{T(j\omega)}$ is the fraction of the sensor noise that the loop passes to the plant output.
+  \item Noise reaches the plant input as $-K(s)S(s)\vb n$. So $\abs{K(j\omega)S(j\omega)}$ measures the actuator effort spent on noise.
+\end{itemize}
+Since $S(s)+T(s)=1$, the two cannot both be small at the same frequency. A typical design makes $\abs S(s)$ small at low frequency, where disturbances live, and $\abs T(s)$ small at high frequency, where noise lives. The rest of the book shows exactly how much freedom a designer has in moving $S(s)$ and $T(s)$.
+
+\begin{remark}[Output disturbances]\label{rem:output-dist}
+Some texts also add a disturbance $\vb d_{\mathrm o}$ to the plant output, so that the measured output is $\vb y+\vb d_{\mathrm o}+\vb n$ \cite[Fig.~5.1]{ZDG96}. It creates no new closed-loop map. The true output $\vb y+\vb d_{\mathrm o}$ receives it through $\So(s)$, and the plant input through $-K(s)\So(s)$. Both maps are already in the gang of four.
+\end{remark}
+
+\begin{example}[SISO running plant]\label{ex:siso-gang}
+Take the plant of \cref{ex:siso} and the controller $K_0(s)=4(s+1)/(s+7)$. Then
+\begin{alignat*}{2}
+  S(s) &= \frac{(s-1)(s+7)}{(s+1)^2}, &\qquad T(s) &= \frac{4(2-s)}{(s+1)^2},\\
+  P(s)S(s) &= \frac{(2-s)(s+7)}{(s+1)^3}, & K(s)S(s) &= \frac{4(s-1)}{s+1}.
+\end{alignat*}
+All four are stable. Two zeros stand out: $S(1)=0$ at the plant's unstable pole, and $T(2)=0$ at its nonminimum-phase zero. By \cref{thm:interp}, every stabilizing controller produces these two zeros.
+\end{example}
+
+\begin{example}[$2\times2$ running plant]\label{ex:mimo-gang}
+Take the plant of \cref{ex:mimo} and the static controller $K_0(s)=\operatorname{diag}(2,0)$. It feeds back the first measurement to the first input and leaves the second input unused. Then
+\begin{equation*}
+  \So(s)=\begin{bmatrix}\dfrac{s-1}{s+1}&0\\[1.5ex] \dfrac{-2}{s+1}&1\end{bmatrix},
+  \qquad
+  \Si(s)=\begin{bmatrix}\dfrac{s-1}{s+1}&\dfrac{-4(s-1)}{(s+1)(s+4)}\\[1.5ex] 0&1\end{bmatrix}.
+\end{equation*}
+The two sensitivities differ. $\So(s)$ maps $\vb w$ to the error $\vb e$, and $\Si(s)$ maps the input disturbance $\vb d$ to the plant input $\vb u+\vb d$. A loop can attenuate one well and the other poorly. Both are stable here, and so are $P(s)\Si(s)$ and $K(s)\So(s)$ (\cref{ex:running-stab}).
+\end{example}
+
+\section{The algebraic view}
+
+Equation \eqref{eq:loop-block} is a linear system over the field $\Rs$. Its solvability depends on which ring we ask the inverse to live in. Three rings are nested:
+\begin{equation*}
+  \RHinf\ \subset\ \Rs_{\mathrm p}\ \subset\ \Rs ,
+\end{equation*}
+where $\Rs_{\mathrm p}$ denotes the proper rational functions. Each is a ring, and the units of $\Rs_{\mathrm p}$ are the biproper functions. A square matrix over a commutative ring is invertible over that ring exactly when its determinant is a unit there. This is the matrix fact of \cref{prop:ring}(d), which holds over any commutative ring. Applied to \eqref{eq:loop-block}, whose determinant is $\det(I+P(s)K(s))$:
+\begin{itemize}[nosep]
+  \item the loop equations can be solved at all when $\det(I+P(s)K(s))\neq0$ in $\Rs$;
+  \item the loop is well-posed when $\det(I+P(s)K(s))$ is a unit of $\Rs_{\mathrm p}$ (\cref{lem:wellposed});
+  \item the loop will be internally stable when the inverse has entries in $\RHinf$ (\cref{def:intstab}).
+\end{itemize}
+So well-posedness and internal stability are the same question asked over two different rings.
+

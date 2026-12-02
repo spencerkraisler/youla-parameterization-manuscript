@@ -1,0 +1,133 @@
+\chapter{LQG in the Frequency Domain}\label{ch:lqg-setup}
+
+Part II applies the parameterization to the linear-quadratic-Gaussian (LQG) problem. This chapter states the problem as an $\mathcal H_2$ problem and solves the two Riccati equations that appear in it. It then proves two spectral identities, one for the LQR gain and one for the Kalman gain. These identities are the whole reason LQG is simple in Youla coordinates, and they also explain the classical robustness of LQR.
+
+\section{White noise and the \texorpdfstring{$\mathcal H_2$}{H2} norm}
+
+A zero-mean, wide-sense stationary random signal $\vb v$ has a \emph{spectral density} $\Phi_{\vb v}(j\omega)$, the Fourier transform of its autocorrelation. It is \emph{white with intensity} $V$ if $\Phi_{\vb v}(j\omega)=V$ for all $\omega$. If $\vb v$ is white with unit intensity and $G(s)\in\RHtwo$, then in steady state the output $\vb z=G(s)\vb v$ has spectral density $G(j\omega)G(j\omega)^*$ and
+\begin{equation}\label{eq:h2-variance}
+  \lim_{t\to\infty}\mathbb E\,\norm{\vb z(t)}^2 = \frac{1}{2\pi}\int_{-\infty}^{\infty}\tr\big(G(j\omega)G(j\omega)^*\big)\,d\omega = \norm{G}_2^2
+\end{equation}
+\cite[\S5.7]{ZDG96}. So the $\mathcal H_2$ norm is the steady-state output variance under unit white noise. If $G(s)$ is not strictly proper, the variance is infinite.
+
+\section{The LQG problem}
+
+The plant is
+\begin{equation}\label{eq:lqg-plant}
+  \dot{\vb x} = A\vb x+B\vb u+\vb w,\qquad \vb y = C\vb x,
+\end{equation}
+with $A\in\R^{n\times n}$, $B\in\R^{n\times m}$, and $C\in\R^{p\times n}$, so $P(s)=C(sI-A)^{-1}B$. The process noise $\vb w$ and the measurement noise $\vb n$ are independent white noises with intensities $W\succeq0$ and $V\succ0$. The loop is that of \cref{fig:loop} with $\vb r=0$ and $\vb d=0$: the controller sees the measured output, $\vb u=-K(s)(\vb y+\vb n)$. The process noise $\vb w$ enters the state directly. It takes the place of the input disturbance $\vb d$ of Part~I, which is the special case $\vb w=B\vb d$.
+
+Given weights $Q\succeq0$ and $R\succ0$, the LQG cost of a stabilizing controller is
+\begin{equation*}
+  J(K) := \lim_{t\to\infty}\mathbb E\big[\vb x(t)\T Q\,\vb x(t)+\vb u(t)\T R\,\vb u(t)\big].
+\end{equation*}
+To write it as an $\mathcal H_2$ norm, normalize the noises and the outputs. Let $\vb w=W^{1/2}\bar{\vb w}$ and $\vb n=V^{1/2}\bar{\vb n}$, where $\bar{\vb v}:=(\bar{\vb w},\bar{\vb n})$ is white with unit intensity, and let $\vb z:=(Q^{1/2}\vb x,\,R^{1/2}\vb u)$. Then $\vb x\T Q\vb x+\vb u\T R\vb u=\norm{\vb z}^2$, and by \eqref{eq:h2-variance}
+\begin{equation*}
+  J(K) = \norm{T_{\vb z\bar{\vb v}}}_2^2 ,
+\end{equation*}
+where $T_{\vb z\bar{\vb v}}(s)$ is the closed-loop map from $\bar{\vb v}$ to $\vb z$.
+
+\begin{standing}
+$(A,B)$ is stabilizable, $(A,C)$ is detectable, $(A,Q^{1/2})$ is detectable, and $(A,W^{1/2})$ is stabilizable.
+\end{standing}
+
+\section{The two Riccati equations}
+
+Under the Standing Assumption, the control and filter Riccati equations
+\begin{equation}\label{eq:riccati}
+  A\T\Pi+\Pi A-\Pi BR^{-1}B\T\Pi+Q=0,\qquad
+  A\Sigma+\Sigma A\T-\Sigma C\T V^{-1}C\Sigma+W=0
+\end{equation}
+have unique positive semidefinite solutions $\Pi$ and $\Sigma$, and these are stabilizing \cite[Cor.~13.8]{ZDG96}. That is, with the LQR gain $F$ and the Kalman gain $L$,
+\begin{equation*}
+  F:=R^{-1}B\T\Pi\in\R^{m\times n},\qquad L:=\Sigma C\T V^{-1}\in\R^{n\times p},
+\end{equation*}
+the matrices $A_F:=A-BF$ and $A_L:=A-LC$ are Hurwitz. We use the Riccati equations in closed-loop form:
+\begin{equation}\label{eq:riccati-cl}
+  A_F\T\Pi+\Pi A_F+Q+F\T RF=0,\qquad
+  A_L\Sigma+\Sigma A_L\T+W+LVL\T=0 .
+\end{equation}
+Each follows from \eqref{eq:riccati} by substituting $B\T\Pi=RF$ or $C\Sigma=VL\T$.
+
+The gains $F$ and $L$ are stabilizing, so \cref{thm:ss-dbz} gives coprime factors of $P(s)$ built from them. From now on, $N(s)$, $M(s)$, $\Nt(s)$, $\Mt(s)$, $X(s)$, $Y(s)$, $\Xt(s)$, and $\Yt(s)$ denote these factors. The central controller $K_0(s)=Y(s)^{-1}X(s)$ is then the observer-based controller with the LQR and Kalman gains (\cref{cor:central}). It is the classical LQG controller \cite[Thm.~14.7]{ZDG96}. \Cref{ch:lqg-youla} proves its optimality from the parameterization.
+
+\section{Two spectral identities}
+
+Two transfer matrices carry the structure of the problem.
+\begin{itemize}
+  \item The \emph{weighted graph}. Apply the state feedback $\vb u=-F\vb x+\bs\zeta$ to \eqref{eq:lqg-plant} with $\vb w=0$. Then $\vb x=(sI-A_F)^{-1}B\bs\zeta$ and $\vb u=M(s)\bs\zeta$, so $\vb z=U(s)\bs\zeta$ with
+  \begin{equation}\label{eq:U}
+    U(s) := C_U(sI-A_F)^{-1}B+D_U,\qquad C_U:=\begin{bmatrix} Q^{1/2}\\ -R^{1/2}F\end{bmatrix},\quad D_U:=\begin{bmatrix} 0\\ R^{1/2}\end{bmatrix}.
+  \end{equation}
+  It is the graph of \cref{prop:graph}, weighted by $Q$ and $R$.
+  \item The \emph{innovation map}. Run the observer $\dot{\hat{\vb x}}=A\hat{\vb x}+B\vb u+L\bs\varepsilon$ with $\bs\varepsilon:=\vb y+\vb n-C\hat{\vb x}$. The estimation error $\tilde{\vb x}:=\vb x-\hat{\vb x}$ obeys $\dot{\tilde{\vb x}}=A_L\tilde{\vb x}+\vb w-L\vb n$, which does not involve $\vb u$. So $\tilde{\vb x}=(sI-A_L)^{-1}G_n\bar{\vb v}$ and $\bs\varepsilon=E(s)\bar{\vb v}$, with
+  \begin{equation}\label{eq:E}
+    E(s) := C(sI-A_L)^{-1}G_n+D_E,\qquad G_n:=\begin{bmatrix} W^{1/2} & -LV^{1/2}\end{bmatrix},\quad D_E:=\begin{bmatrix} 0 & V^{1/2}\end{bmatrix}.
+  \end{equation}
+  The signal $\bs\varepsilon$ is the \emph{innovation}. By \cref{thm:observer-form}, it is the residual of \cref{thm:signal-form} up to sign.
+\end{itemize}
+
+\begin{lemma}[The LQR identity]\label{lem:lqr-inner}
+Let $\Phi_F(s):=(sI-A_F)^{-1}$. Then
+\begin{equation*}
+  \para U(s)\,C_U\Phi_F(s) = B\T\para\Phi_F(s)\,\Pi
+  \qquad\text{and}\qquad
+  \para U(s)U(s) = R .
+\end{equation*}
+In particular, $U(s)R^{-1/2}$ is inner.
+\end{lemma}
+
+\begin{proof}
+Drop the argument $s$. The key identity is the closed-loop Riccati equation \eqref{eq:riccati-cl}, written as
+\begin{equation*}
+  C_U\T C_U = Q+F\T RF = -(A_F\T\Pi+\Pi A_F) = (\para\Phi_F)^{-1}\Pi+\Pi\Phi_F^{-1},
+\end{equation*}
+since $\Phi_F^{-1}=sI-A_F$ and $(\para\Phi_F)^{-1}=-sI-A_F\T$. Also $D_U\T C_U=-RF=-B\T\Pi$ and $D_U\T D_U=R$. Then
+\begin{equation*}
+  \para U C_U\Phi_F = B\T\para\Phi_F C_U\T C_U\Phi_F + D_U\T C_U\Phi_F
+  = B\T\Pi\Phi_F + B\T\para\Phi_F\Pi - B\T\Pi\Phi_F = B\T\para\Phi_F\Pi .
+\end{equation*}
+For the second identity,
+\begin{equation*}
+  \para UU = \para UC_U\Phi_FB+\para UD_U
+  = B\T\para\Phi_F\Pi B + B\T\para\Phi_FC_U\T D_U + R
+  = B\T\para\Phi_F(\Pi B-F\T R)+R = R .
+\end{equation*}
+\end{proof}
+
+\begin{lemma}[The Kalman identity]\label{lem:kalman-coinner}
+Let $\Phi_L(s):=(sI-A_L)^{-1}$. Then
+\begin{equation*}
+  \Phi_L(s)G_n\,\para E(s) = \Sigma\,\para\Phi_L(s)C\T
+  \qquad\text{and}\qquad
+  E(s)\para E(s) = V .
+\end{equation*}
+In particular, $V^{-1/2}E(s)$ is co-inner.
+\end{lemma}
+
+\begin{proof}
+This is the dual of \cref{lem:lqr-inner}. The closed-loop filter Riccati equation gives $G_nG_n\T=W+LVL\T=\Phi_L^{-1}\Sigma+\Sigma(\para\Phi_L)^{-1}$. Also $G_nD_E\T=-LV=-\Sigma C\T$ and $D_ED_E\T=V$. Then $\Phi_LG_n\para E=\Sigma\para\Phi_LC\T+\Phi_L\Sigma C\T-\Phi_LLV=\Sigma\para\Phi_LC\T$, and $E\para E=C\Sigma\para\Phi_LC\T+D_EG_n\T\para\Phi_LC\T+V=V$.
+\end{proof}
+
+The two proofs are transposes of each other. The first uses only the control Riccati equation, and the second only the filter Riccati equation. A numerical check on a random plant with $(n,m,p)=(4,2,3)$ confirms all four identities to $10^{-14}$.
+
+\section{What the identities say}
+
+\Cref{lem:kalman-coinner} says that the innovation $\bs\varepsilon=E(s)\bar{\vb v}$ has spectral density $E(j\omega)E(j\omega)^*=V$. It is white, with the same intensity as the measurement noise. The Kalman filter has removed every predictable component from the measurement.
+
+\Cref{lem:lqr-inner} is a statement about the return difference of the LQR loop. Since $\vb u=M(s)\bs\zeta$ and $\vb x=(sI-A)^{-1}B\vb u$, the weighted graph factors as
+\begin{equation*}
+  U(s)=\begin{bmatrix} Q^{1/2}(sI-A)^{-1}B\\ R^{1/2}\end{bmatrix}M(s),\qquad M(s)^{-1}=I+F(sI-A)^{-1}B .
+\end{equation*}
+The second formula holds because the LQR loop gain, broken at the plant input, is $F(sI-A)^{-1}B$, and $M(s)$ maps $\bs\zeta$ to $\vb u$. Substituting into $\para UU=R$ gives the \emph{Kalman equality}.
+
+\begin{corollary}[Kalman equality and LQR margins {\cite[Lemma~14.5, Cor.~14.6]{ZDG96}}]\label{cor:lqr-margins}
+With $L_F(s):=F(sI-A)^{-1}B$,
+\begin{equation*}
+  \big(I+\para L_F(s)\big)R\big(I+L_F(s)\big) = R + B\T(-sI-A\T)^{-1}Q(sI-A)^{-1}B .
+\end{equation*}
+For a single input, $\abs{1+L_F(j\omega)}\ge1$ for all $\omega$. So the Nyquist plot of the LQR loop never enters the unit disk centered at $-1$, and the loop keeps its stability under any gain in $[\tfrac12,\infty)$ and any phase error up to $60^\circ$ at the plant input.
+\end{corollary}
+
+In Youla terms, the guaranteed margins of LQR come from the fact that $M(s)$ is, after weighting, a factor of an inner function. \Cref{ch:lqg-robust} shows that the LQG loop does not inherit them, and uses $\Theta(s)$ to see why.

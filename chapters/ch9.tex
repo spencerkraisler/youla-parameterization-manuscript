@@ -1,0 +1,135 @@
+\chapter{LQG in Youla Coordinates}\label{ch:lqg-youla}
+
+This chapter writes the LQG cost of every stabilizing controller as the optimal cost plus a squared norm of the Youla parameter. The proof is the $\mathcal H_2$ projection of \cref{thm:h2-projection}, with the two spectral identities of \cref{ch:lqg-setup} supplying the inner and co-inner factors. Optimality of the LQG controller, the separation principle, and the whiteness of the innovation all follow from the one identity.
+
+\begin{standing}
+The setting of \cref{ch:lqg-setup}. The coprime factors are those of \cref{thm:ss-dbz} with the LQR gain $F$ and the Kalman gain $L$, and $K_\Theta(s)$ is the controller of \cref{thm:youla}.
+\end{standing}
+
+\section{The closed loop}
+
+\begin{proposition}[The LQG closed loop]\label{prop:lqg-loop}
+For $\Theta(s)\in\RHinf^{m\times p}$, the map from the normalized noise $\bar{\vb v}$ to $\vb z$ under $K_\Theta(s)$ is
+\begin{equation}\label{eq:lqg-loop}
+  T_{\vb z\bar{\vb v}}(s) = T_a(s)+T_b(s)-U(s)\Theta(s)E(s),
+\end{equation}
+where
+\begin{equation*}
+  T_a(s):=\begin{bmatrix} Q^{1/2}\\ 0\end{bmatrix}(sI-A_L)^{-1}G_n,\qquad
+  T_b(s):=C_U(sI-A_F)^{-1}L\,E(s),
+\end{equation*}
+and $U(s)$, $E(s)$, $C_U$, $G_n$ are as in \eqref{eq:U} and \eqref{eq:E}.
+\end{proposition}
+
+\begin{proof}
+By \cref{thm:observer-form}, the controller is $\vb u=-F\hat{\vb x}-\Theta(s)\bs\varepsilon$, with the observer state $\hat{\vb x}$ and the innovation $\bs\varepsilon$ of \eqref{eq:E}. Substituting $\vb u$ into the observer gives $\dot{\hat{\vb x}}=A_F\hat{\vb x}+\big(L-B\Theta(s)\big)\bs\varepsilon$, so
+\begin{equation*}
+  \hat{\vb x}=(sI-A_F)^{-1}\big(L-B\Theta(s)\big)\bs\varepsilon .
+\end{equation*}
+Write $\vb x=\hat{\vb x}+\tilde{\vb x}$. Then
+\begin{equation*}
+  \vb z=\begin{bmatrix} Q^{1/2}\vb x\\ R^{1/2}\vb u\end{bmatrix}
+  =\begin{bmatrix} Q^{1/2}\\ 0\end{bmatrix}\tilde{\vb x}+C_U\hat{\vb x}-D_U\Theta(s)\bs\varepsilon
+  =\begin{bmatrix} Q^{1/2}\\ 0\end{bmatrix}\tilde{\vb x}+C_U(sI-A_F)^{-1}L\bs\varepsilon-U(s)\Theta(s)\bs\varepsilon .
+\end{equation*}
+Finally, $\tilde{\vb x}=(sI-A_L)^{-1}G_n\bar{\vb v}$ and $\bs\varepsilon=E(s)\bar{\vb v}$.
+\end{proof}
+
+\Cref{fig:lqg-flow} draws \eqref{eq:lqg-loop}. It is \cref{fig:signal-flow} specialized to LQG. The noise produces the innovation through $E(s)$, which no controller can change. The parameter $\Theta(s)$ acts on the innovation, and its output reaches the cost through the weighted graph $U(s)$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \node (v) {$\bar{\vb v}$};
+  \node[blk,right=1.3cm of v,yshift=0.8cm] (T1) {$T_a(s)+T_b(s)$};
+  \node[blk,right=1.3cm of v,yshift=-0.8cm] (E) {$E(s)$};
+  \node[blk,right=1.0cm of E] (Th) {$\Theta(s)$};
+  \node[blk,right=1.0cm of Th] (U) {$U(s)$};
+  \node[sum,right=6.6cm of v] (sz) {};
+  \node[right=0.8cm of sz] (z) {$\vb z$};
+  \draw[sig] (v) |- (T1);
+  \draw[sig] (v) |- (E);
+  \draw[sig] (E) -- node[above] {$\bs\varepsilon$} (Th);
+  \draw[sig] (Th) -- (U);
+  \draw[sig] (T1) -| (sz);
+  \draw[sig] (U) -| node[pos=0.9,right] {$-$} (sz);
+  \draw[sig] (sz) -- (z);
+\end{tikzpicture}
+\caption{The LQG closed loop \eqref{eq:lqg-loop}. The upper branch is the LQG controller. The lower branch is the deviation from it: white innovation, then $\Theta(s)$, then the weighted graph $U(s)$, which is inner after scaling. The two branches are orthogonal (\cref{thm:lqg-cost}).}
+\label{fig:lqg-flow}
+\end{figure}
+
+\section{The cost identity}
+
+We use the Gramian formula: if $A_0$ is Hurwitz, then
+\begin{equation}\label{eq:gramian}
+  \norm{C_0(sI-A_0)^{-1}B_0}_2^2=\tr\big(C_0\mathcal G_{\mathrm c}C_0\T\big)=\tr\big(B_0\T\mathcal G_{\mathrm o}B_0\big),
+\end{equation}
+where the Gramians solve $A_0\mathcal G_{\mathrm c}+\mathcal G_{\mathrm c}A_0\T+B_0B_0\T=0$ and $A_0\T\mathcal G_{\mathrm o}+\mathcal G_{\mathrm o}A_0+C_0\T C_0=0$ \cite[\S4.6]{ZDG96}. We also use the rule for moving a factor across the inner product of \cref{def:inner}:
+\begin{equation}\label{eq:move}
+  \langle F_1,\,F_2G\rangle = \langle F_1\para G,\,F_2\rangle .
+\end{equation}
+It holds because $\tr(F_1^*F_2G)=\tr\big((F_1G^*)^*F_2\big)$ pointwise on the imaginary axis.
+
+\begin{theorem}[LQG cost in Youla coordinates]\label{thm:lqg-cost}
+For every $\Theta(s)\in\RHinf^{m\times p}$,
+\begin{equation}\label{eq:lqg-cost-identity}
+  J(K_\Theta) = \underbrace{\tr(Q\Sigma)}_{\text{estimation}}+\underbrace{\tr(\Pi LVL\T)}_{\text{control of the estimate}}+\underbrace{\norm{R^{1/2}\Theta V^{1/2}}_2^2}_{\text{deviation}},
+\end{equation}
+where the last term is $+\infty$ unless $\Theta(s)$ is strictly proper.
+\end{theorem}
+
+\begin{proof}
+If $\Theta(\infty)\neq0$, then $U\Theta E$ has the direct feedthrough $D_U\Theta(\infty)D_E\neq0$, while $T_a$ and $T_b$ are strictly proper. So $T_{\vb z\bar{\vb v}}$ is not strictly proper and $J=\infty$. Let $\Theta(s)\in\RHtwo$. We show that the three terms of \eqref{eq:lqg-loop} are mutually orthogonal, and compute their norms.
+
+\emph{Step 1: $T_a\perp T_b$ and $T_a\perp U\Theta E$.} By \eqref{eq:move} and \cref{lem:kalman-coinner},
+\begin{equation*}
+  T_a\para E = \begin{bmatrix} Q^{1/2}\\ 0\end{bmatrix}\Phi_LG_n\para E = \begin{bmatrix} Q^{1/2}\\ 0\end{bmatrix}\Sigma\,\para\Phi_LC\T\ \in\RHtwo^\perp .
+\end{equation*}
+Since $C_U\Phi_FL$ and $U\Theta$ lie in $\RHtwo$, both inner products
+\begin{equation*}
+  \langle T_a,T_b\rangle=\langle T_a\para E,\,C_U\Phi_FL\rangle,\qquad \langle T_a,U\Theta E\rangle=\langle T_a\para E,\,U\Theta\rangle
+\end{equation*}
+vanish.
+
+\emph{Step 2: $T_b\perp U\Theta E$.} By \eqref{eq:move} on both sides and \cref{lem:lqr-inner,lem:kalman-coinner},
+\begin{equation*}
+  \langle T_b,U\Theta E\rangle=\langle \para U C_U\Phi_FL\,E\para E,\ \Theta\rangle=\langle B\T\para\Phi_F\Pi LV,\ \Theta\rangle = 0,
+\end{equation*}
+since $B\T\para\Phi_F\Pi LV\in\RHtwo^\perp$ and $\Theta\in\RHtwo$.
+
+\emph{Step 3: the norms.} By \eqref{eq:riccati-cl}, $\Sigma$ solves $A_L\Sigma+\Sigma A_L\T+G_nG_n\T=0$, so \eqref{eq:gramian} gives $\norm{T_a}_2^2=\tr(Q\Sigma)$. Since $E\para E=V$, $\norm{T_b}_2^2=\norm{C_U\Phi_FLV^{1/2}}_2^2$. By \eqref{eq:riccati-cl}, $\Pi$ solves $A_F\T\Pi+\Pi A_F+C_U\T C_U=0$, so \eqref{eq:gramian} gives $\norm{T_b}_2^2=\tr(V^{1/2}L\T\Pi LV^{1/2})=\tr(\Pi LVL\T)$. Finally, since $\para UU=R$ and $E\para E=V$, the cyclic property of the trace gives $\norm{U\Theta E}_2^2=\norm{R^{1/2}\Theta V^{1/2}}_2^2$.
+\end{proof}
+
+\begin{corollary}[The LQG controller is optimal]\label{cor:lqg-opt}
+$\Theta(s)=0$ is the unique minimizer of $J(K_\Theta)$ over $\Theta(s)\in\RHinf^{m\times p}$. Every stabilizing controller is some $K_\Theta(s)$, so the central controller $K_0(s)$ is the unique optimal controller, and the optimal cost is
+\begin{equation*}
+  J_\star = \tr(Q\Sigma)+\tr(\Pi LVL\T) .
+\end{equation*}
+\end{corollary}
+
+This is the classical solution \cite[Thm.~14.7]{ZDG96}. Here it is an instance of \cref{thm:h2-projection}: with $T_2(s)=U(s)R^{-1/2}$ inner and $T_3(s)=V^{-1/2}E(s)$ co-inner, Steps 1 and 2 say that $\Gamma(s)$ has no stable part, so the projection is $\Theta_{\mathrm{opt}}(s)=0$. For Doyle's example of \cref{sec:doyle}, the formula for $J_\star$ agrees with a direct Lyapunov computation of the closed-loop cost to all printed digits, and \eqref{eq:lqg-cost-identity} agrees with it for a random plant and a random $\Theta(s)$ to $10^{-14}$.
+
+\section{Reading the identity}
+
+Each term of \eqref{eq:lqg-cost-identity} has a meaning.
+\begin{itemize}
+  \item $\tr(Q\Sigma)$ is the cost of the estimation error $\tilde{\vb x}$. No controller can change it, because $\tilde{\vb x}$ does not depend on $\vb u$.
+  \item $\tr(\Pi LVL\T)$ is the cost of steering the estimate $\hat{\vb x}$ with the LQR gain. The estimate is driven by the innovation through $L$, and the innovation has intensity $V$.
+  \item $\norm{R^{1/2}\Theta V^{1/2}}_2^2$ is the price of deviating from certainty equivalence. It is the energy that $\Theta(s)$ adds, measured by the input weight $R$ and the innovation intensity $V$.
+\end{itemize}
+The first two terms do not involve $\Theta(s)$. This is the separation principle: estimation and control can be designed independently, and the result is optimal. In Youla coordinates the principle is a statement of orthogonality.
+
+\begin{corollary}[The innovation is white for every controller]\label{cor:innovation}
+For every stabilizing controller, the innovation is $\bs\varepsilon=E(s)\bar{\vb v}$. It does not depend on the controller, and it is white with intensity $V$.
+\end{corollary}
+
+\begin{proof}
+$E(s)$ depends only on the plant, the noise intensities, and $L$. By \cref{thm:youla}, every stabilizing controller is some $K_\Theta(s)$. The spectral density is $E(j\omega)E(j\omega)^*=V$ by \cref{lem:kalman-coinner}.
+\end{proof}
+
+The innovation is the residual $-\bs\nu$ of \cref{thm:signal-form}. That theorem already showed that no controller can change it. \Cref{cor:innovation} adds that, with the Kalman gain, it is also white. Whiteness is what makes the deviation term in \eqref{eq:lqg-cost-identity} so simple. A filter $\Theta(s)$ driven by white noise of intensity $V$ produces output energy $\norm{\Theta V^{1/2}}_2^2$, with no cross terms.
+
+\begin{remark}[The time-domain view]
+In the time domain, Steps 1 and 2 of the proof of \cref{thm:lqg-cost} are the orthogonality principle of Kalman filtering. The estimation error is uncorrelated with all past innovations, and a causal controller acts only on past innovations. So the cost splits into the estimation cost plus the cost of what the controller does with the innovations.
+\end{remark}

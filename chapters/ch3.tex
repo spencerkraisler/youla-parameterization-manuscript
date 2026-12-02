@@ -1,0 +1,102 @@
+\chapter{Internal Stability}\label{ch:stability}
+
+
+A loop can look stable from the reference and still contain a signal that grows without bound. This chapter defines the right notion of stability, called internal stability, using the loop matrix $\Hcl(s)$ of \cref{prop:H}. Every other test in the book is proved equivalent to this definition.
+
+\section{One stable map is not enough}
+
+\begin{example}[A hidden instability]\label{ex:cancel}
+Let $P(s)=1/(s-1)$ and $K(s)=(s-1)/(s+1)$. The controller cancels the unstable pole with a zero. Then $1+P(s)K(s)=(s+2)/(s+1)$, and
+\begin{equation*}
+  S(s)=\frac{s+1}{s+2},\qquad T(s)=\frac{1}{s+2},\qquad K(s)S(s)=\frac{s-1}{s+2},\qquad P(s)S(s)=\frac{s+1}{(s-1)(s+2)} .
+\end{equation*}
+The reference response $T(s)$ is stable, and so are $S(s)$ and $K(s)S(s)$. But $P(s)S(s)$ has a pole at $s=1$. A bounded input disturbance $\vb d$ produces an unbounded plant output. The cancellation hid the unstable pole from the reference. It did not remove it.
+\end{example}
+
+The cure is to require every closed-loop map to be stable. By \eqref{eq:all-maps}, every closed-loop map is built from the four blocks of $\Hcl(s)$. So it is enough to ask that $\Hcl(s)$ be stable.
+
+\section{The definition}
+
+\begin{definition}[Internal stability]\label{def:intstab}
+The loop is \emph{internally stable} if it is well-posed and
+\begin{equation*}
+  \Hcl(s)=\begin{bmatrix} I & P(s)\\ -K(s) & I\end{bmatrix}^{-1}
+  = \begin{bmatrix} \So(s) & -P(s)\Si(s)\\ K(s)\So(s) & \Si(s)\end{bmatrix}
+  \in\RHinf .
+\end{equation*}
+We then say that $K(s)$ \emph{stabilizes} $P(s)$. We write $\stab(P)$ for the set of controllers that stabilize $P(s)$.
+\end{definition}
+
+Equivalently, the loop is internally stable if it is well-posed and the gang of four $\So(s)$, $P(s)\Si(s)$, $K(s)\So(s)$, $\Si(s)$ is stable. This is the definition of \cite[(5.1.5)]{Vid11a} and \cite[Lemma~5.3]{ZDG96}, adapted to our signals.
+
+The definition is symmetric in the plant and the controller. With $J:=\left[\begin{smallmatrix} 0 & I\\ -I & 0\end{smallmatrix}\right]$,
+\begin{equation*}
+  \begin{bmatrix} I & P(s)\\ -K(s) & I\end{bmatrix} = J\begin{bmatrix} I & K(s)\\ -P(s) & I\end{bmatrix}J^{-1},
+\end{equation*}
+so $K(s)$ stabilizes $P(s)$ if and only if $P(s)$ stabilizes $K(s)$. The definition treats the two systems as equals, which is the source of the symmetry in every formula that follows.
+
+\section{Equivalent forms}
+
+The definition is stated with transfer matrices. Classically, stability is stated with the closed-loop state. The two agree.
+
+To state the second form, let $P(s)$ be strictly proper with realization $(A_P,B_P,C_P,0)$, and let $K(s)$ have realization $(A_K,B_K,C_K,D_K)$. With $\vb w=\vb d=0$, the loop \eqref{eq:loop-signals} becomes $\dot{\vb x}_{\mathrm{cl}}=A_{\mathrm{cl}}\vb x_{\mathrm{cl}}$ for the stacked state $\vb x_{\mathrm{cl}}=(\vb x_P,\vb x_K)$, where
+\begin{equation}\label{eq:Acl}
+  A_{\mathrm{cl}} := \begin{bmatrix} A_P-B_PD_KC_P & B_PC_K\\ -B_KC_P & A_K\end{bmatrix}.
+\end{equation}
+We call $A_{\mathrm{cl}}$ the \emph{closed-loop state matrix}.
+
+\begin{theorem}[Equivalent forms of internal stability]\label{thm:intstab-forms}
+Suppose the loop is well-posed. The following are equivalent.
+\begin{enumerate}[label=(\alph*)]
+  \item The loop is internally stable.
+  \item For stabilizable and detectable realizations of $P(s)$ and $K(s)$, the closed-loop state matrix \eqref{eq:Acl} is Hurwitz. (Here $P(s)$ is strictly proper.)
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+This is \cite[Lemma~5.2]{ZDG96} and \cite[Lemma~5.1.3]{Vid11a}, which also treat a plant with feedthrough. Replacing $K(s)$ by $-K(s)$ to match their sign conventions does not change $A_{\mathrm{cl}}$.
+\end{proof}
+
+Part (b) is the classical meaning of stability: from every initial state, the closed-loop state decays to zero. Part (a) says the same thing using only transfer matrices. The hypothesis in (b) matters: an uncontrollable or unobservable unstable eigenvalue of $A_P$ or $A_K$ would make $A_{\mathrm{cl}}$ unstable without appearing in any transfer matrix.
+
+When one of the two systems is already stable, fewer maps need checking.
+
+\begin{corollary}[A stable system on one side {\cite[Cors.~5.4--5.6]{ZDG96}}]\label{cor:onestable}
+Suppose the loop is well-posed.
+\begin{enumerate}[label=(\alph*)]
+  \item If $K(s)\in\RHinf$, the loop is internally stable if and only if $P(s)\Si(s)\in\RHinf$.
+  \item If $P(s)\in\RHinf$, the loop is internally stable if and only if $K(s)\So(s)\in\RHinf$.
+  \item If $P(s),K(s)\in\RHinf$, the loop is internally stable if and only if $\So(s)\in\RHinf$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+We use $\To(s)=P(s)K(s)\So(s)$, $\Ti(s)=K(s)P(s)\Si(s)$, and the push-through identities \eqref{eq:pushthrough}.
+
+(a) Suppose $P(s)\Si(s)\in\RHinf$. Then $\Si(s)=I-K(s)P(s)\Si(s)$ is stable, so $K(s)\So(s)=\Si(s) K(s)$ is stable, so $\So(s)=I-P(s)K(s)\So(s)$ is stable.
+
+(b) Suppose $K(s)\So(s)\in\RHinf$. Then $\So(s)=I-P(s)K(s)\So(s)$ is stable, so $P(s)\Si(s)=\So(s) P(s)$ is stable, so $\Si(s)=I-K(s)P(s)\Si(s)$ is stable.
+
+(c) Suppose $\So(s)\in\RHinf$. Then $K(s)\So(s)$ is a product of stable matrices. Apply (b).
+
+In each case the converse holds because the named map is a block of $\Hcl(s)$.
+\end{proof}
+
+Part (a) is the classical test: with a stable controller, closed-loop stability can be judged from the single map $P(s)\Si(s)$. \Cref{ex:cancel} shows what goes wrong when $K(s)$ is unstable or, as there, when the plant is unstable and only $T(s)$ is checked. Part (b) will be the key to \cref{ch:stable}.
+
+\begin{example}[The running plants are stabilized]\label{ex:running-stab}
+For the plant of \cref{ex:siso} and $K_0(s)=4(s+1)/(s+7)$, the four maps in \cref{ex:siso-gang} are stable, so $K_0(s)\in\stab(P)$. For the plant of \cref{ex:mimo}, the controller $K_0(s)=\operatorname{diag}(2,0)$ is stable, and
+\begin{equation*}
+  P(s)\Si(s)=\begin{bmatrix}\dfrac{1}{s+1}&\dfrac{2(s-1)}{(s+1)(s+4)}\\[1.5ex] \dfrac{1}{s+1}&\dfrac{s}{(s+1)(s+4)}\end{bmatrix}\in\RHinf .
+\end{equation*}
+By \cref{cor:onestable}(a), $K_0(s)\in\stab(P)$.
+\end{example}
+
+No stabilizing controller can cancel an unstable pole of the plant with one of its own zeros, or a nonminimum-phase zero of the plant with one of its own poles. \Cref{ex:cancel} is one instance. The general statement, \cref{cor:nocancel}, has a two-line proof once coprime factors are available.
+
+\section{The algebraic view}\label{sec:alg3}
+
+Internal stability asks that the matrix $\left[\begin{smallmatrix} I & P(s)\\ -K(s) & I\end{smallmatrix}\right]$ have an inverse over $\RHinf$. When $P(s)$ and $K(s)$ are themselves stable, this matrix has entries in $\RHinf$. By \cref{prop:ring}(d), it then has a stable inverse exactly when its determinant $\det(I+P(s)K(s))$ is a unit of $\RHinf$. That is, internal stability says that the matrix is \emph{unimodular}. This is \cref{cor:onestable}(c) in algebraic form.
+
+When $P(s)$ is unstable, the entries are not in $\RHinf$, and unimodularity makes no sense yet. \Cref{ch:coprime} repairs this by writing $P(s)$ and $K(s)$ as ratios of stable matrices. Internal stability then becomes the statement that one matrix built from those factors is unimodular (\cref{thm:factorstab}). The whole theory of this book follows from that statement.
+

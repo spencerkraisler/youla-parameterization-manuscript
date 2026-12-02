@@ -1,0 +1,103 @@
+\documentclass[11pt,letterpaper,oneside]{book}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage[letterpaper,margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+% ---------------------------------------------------------------- theorems
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{standing}{Standing Assumption}
+\numberwithin{equation}{chapter}
+\numberwithin{figure}{chapter}
+
+% ---------------------------------------------------------------- macros
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Rs}{\mathbb{R}(s)}
+\newcommand{\RHinf}{\mathcal{RH}_\infty}
+\newcommand{\RHtwo}{\mathcal{RH}_2}
+\newcommand{\RLtwo}{\mathcal{RL}_2}
+\newcommand{\Cpe}{\overline{\mathbb{C}}_{+}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\vb}[1]{\mathbf{#1}}
+\newcommand{\bs}[1]{\boldsymbol{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\sigmax}{\bar\sigma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Mt}{\tilde M}
+\newcommand{\Nt}{\tilde N}
+\newcommand{\Xt}{\tilde X}
+\newcommand{\Yt}{\tilde Y}
+\newcommand{\So}{S_{\mathrm o}}
+\newcommand{\Si}{S_{\mathrm i}}
+\newcommand{\To}{T_{\mathrm o}}
+\newcommand{\Ti}{T_{\mathrm i}}
+\newcommand{\stab}{\mathcal{S}}
+\newcommand{\Hcl}{H}
+\newcommand{\para}[1]{#1^{\sim}}
+\newcommand{\Fl}{\mathcal{F}_\ell}
+
+% block diagrams
+\tikzset{
+  blk/.style={draw,thick,minimum width=2.4em,minimum height=2em,inner sep=2pt},
+  sum/.style={draw,thick,circle,inner sep=0pt,minimum size=0.7em},
+  sig/.style={-{Stealth[length=2mm]},thick},
+}
+
+\hypersetup{pdftitle={The Youla Parameterization},pdfauthor={Spencer Kraisler}}
+
+\begin{document}
+\frontmatter
+\begin{titlepage}
+\centering
+\vspace*{2.5in}
+{\Huge The Youla Parameterization\par}
+\vspace{0.6em}
+{\Large A Frequency-Domain Introduction\par}
+\vspace{2.5em}
+\vspace{3em}
+{\large Spencer Kraisler\par}
+\vspace{1em}
+{Draft, December 2026\par}
+\end{titlepage}
+
+
+\tableofcontents
+
+\mainmatter
+\part{The Loop and Its Parameter}
+\include{chapters/ch1}
+\include{chapters/ch2}
+\include{chapters/ch3}
+\include{chapters/ch4}
+\include{chapters/ch5}
+\include{chapters/ch6}
+\include{chapters/ch7}
+\part{LQG and the Youla Parameter}
+\include{chapters/ch8}
+\include{chapters/ch9}
+\include{chapters/ch10}
+\appendix
+\include{chapters/appA}
+
+\backmatter
+\include{chapters/bib}
+\end{document}

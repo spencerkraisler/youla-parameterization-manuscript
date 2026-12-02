@@ -1,0 +1,175 @@
+\chapter{Stable Plants: The Parameter Appears}\label{ch:stable}
+
+
+For a stable plant the whole theory fits in a few lines. One closed-loop map, $K(s)\So(s)$, can be chosen freely among stable transfer matrices. The controller can be recovered from it, and every other closed-loop map is affine in it. This map is the Youla parameter $\Theta(s)$. This chapter develops it for stable plants, where it has a direct physical meaning. \Cref{ch:coprime,ch:youla} extend it to all plants.
+
+\begin{standing}
+In this chapter $P(s)\in\RHinf^{p\times m}$.
+\end{standing}
+
+\section{The parameterization}
+
+\begin{theorem}[All stabilizing controllers of a stable plant {\cite[Cor.~5.2.8]{Vid11a}, \cite[Thm.~12.7]{ZDG96}}]\label{thm:stable-youla}
+The map
+\begin{equation*}
+  K(s)\ \longmapsto\ \Theta(s) := K(s)(I+P(s)K(s))^{-1}
+\end{equation*}
+is a bijection from $\stab(P)$ onto the set of $\Theta(s)\in\RHinf^{m\times p}$ with $\det\big(I-P(\infty)\Theta(\infty)\big)\neq0$. Its inverse is
+\begin{equation}\label{eq:stable-inverse}
+  K(s) = \Theta(s)(I-P(s)\Theta(s))^{-1}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $K(s)\in\stab(P)$ and $\Theta(s):=K(s)\So(s)$. Then $\Theta(s)$ is a block of $\Hcl(s)$, so it is stable. Also $I-P(s)\Theta(s)=I-P(s)K(s)\So(s)=\So(s)$, which is biproper by well-posedness. Then $\Theta(s)(I-P(s)\Theta(s))^{-1}=K(s)\So(s)\So(s)^{-1}=K(s)$.
+
+Conversely, let $\Theta(s)\in\RHinf$ with $I-P(s)\Theta(s)$ biproper, and define $K(s)$ by \eqref{eq:stable-inverse}. It is proper. The key identity is
+\begin{equation}\label{eq:stable-key}
+  I+P(s)K(s) = I+P(s)\Theta(s)(I-P(s)\Theta(s))^{-1} = (I-P(s)\Theta(s))^{-1}.
+\end{equation}
+So the loop is well-posed, $\So(s)=I-P(s)\Theta(s)$, and $K(s)\So(s)=\Theta(s)\in\RHinf$. By \cref{cor:onestable}(b), $K(s)$ stabilizes $P(s)$.
+
+The two constructions invert each other, so the map is a bijection.
+\end{proof}
+
+The condition at infinity is mild. It holds automatically when $P(s)$ is strictly proper, because then $P(\infty)=0$. Then \emph{every} stable $\Theta(s)$ gives a stabilizing controller.
+
+\section{Every closed-loop map is affine in \texorpdfstring{$\Theta$}{Theta}}
+
+\begin{corollary}[The gang in $\Theta$]\label{cor:stable-gang}
+For $K(s)=\Theta(s)(I-P(s)\Theta(s))^{-1}$,
+\begin{alignat*}{2}
+  \So(s) &= I-P(s)\Theta(s), &\qquad \To(s) &= P(s)\Theta(s),\\
+  \Si(s) &= I-\Theta(s)P(s), & \Ti(s) &= \Theta(s)P(s),\\
+  P(s)\Si(s) &= P(s)\big(I-\Theta(s)P(s)\big), & K(s)\So(s) &= \Theta(s).
+\end{alignat*}
+Equivalently,
+\begin{equation}\label{eq:stable-H}
+  \Hcl(s) = \begin{bmatrix} I & -P(s)\\ 0 & I\end{bmatrix}
+  + \begin{bmatrix} -P(s)\\ I\end{bmatrix}\Theta(s)\begin{bmatrix} I & -P(s)\end{bmatrix}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The maps $\So(s)$, $\To(s)$, and $K(s)\So(s)$ are in the proof of \cref{thm:stable-youla}. By the push-through identities \eqref{eq:pushthrough},
+\begin{equation*}
+  \Ti(s)=K(s)\So(s)P(s)=\Theta(s)P(s),\qquad P(s)\Si(s)=\So(s)P(s)=\big(I-P(s)\Theta(s)\big)P(s).
+\end{equation*}
+Expanding the right side of \eqref{eq:stable-H} block by block gives the four blocks of $\Hcl(s)$.
+\end{proof}
+
+Equation \eqref{eq:stable-H} is the form to remember. The closed loop is a fixed stable matrix plus the parameter, multiplied by a fixed column on the left and a fixed row on the right. \Cref{thm:closed-loop} gives the same form for every plant.
+
+\section{What \texorpdfstring{$\Theta$}{Theta} is as a signal map}
+
+By \eqref{eq:all-maps}, $K(s)\So(s)$ is the map from $\vb r$ to $\vb u$. So the Youla parameter of a stable plant is the closed-loop map from the reference to the control signal. Designing $\Theta(s)$ means designing what the actuator does in response to a command.
+
+\Cref{thm:stable-youla} also says how the controller can be built from $\Theta(s)$. Write $\vb u=K(s)\vb e$ with $K(s)=\Theta(s)(I-P(s)\Theta(s))^{-1}$. Set $\vb q:=(I-P(s)\Theta(s))^{-1}\vb e$. Then $\vb u=\Theta(s)\vb q$ and $\vb q=\vb e+P(s)\Theta(s)\vb q=\vb e+P(s)\vb u$. So
+\begin{equation*}
+  \vb u = \Theta(s)\,(\vb e+P(s)\vb u).
+\end{equation*}
+The controller runs a copy of the plant model alongside the plant and adds the model's output $P(s)\vb u$ to the error. This is \emph{internal model control}, shown in \cref{fig:imc}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \node (w) {$\vb r$};
+  \node[sum,right=0.8cm of w] (s1) {};
+  \node[blk,right=1.0cm of s1] (Th) {$\Theta(s)$};
+  \node[sum,right=1.2cm of Th] (s2) {};
+  \node[blk,right=1.3cm of s2] (P) {$P(s)$};
+  \node[sum,right=1.0cm of P] (s3) {};
+  \node[right=0.9cm of s3] (out) {$\vb y+\vb n$};
+  \node[above=0.6cm of s2] (d) {$\vb d$};
+  \node[above=0.6cm of s3] (n) {$\vb n$};
+  \node[blk,below=1.0cm of P] (Pm) {$P(s)$};
+  \node[sum,below=1.0cm of s3] (s4) {};
+  \draw[sig] (w) -- (s1);
+  \draw[sig] (s1) -- node[above] {$\vb e+P(s)\vb u$} (Th);
+  \draw[sig] (Th) -- node[above,pos=0.45] {$\vb u$} coordinate[pos=0.5](tu) (s2);
+  \draw[sig] (s2) -- (P);
+  \draw[sig] (P) -- node[above] {$\vb y$} (s3);
+  \draw[sig] (s3) -- coordinate[pos=0.4](tap) (out);
+  \draw[sig] (d) -- (s2);
+  \draw[sig] (n) -- (s3);
+  \draw[sig] (tu) |- (Pm);
+  \draw[sig] (Pm) -- node[below,pos=0.7] {$-$} (s4);
+  \draw[sig] (tap) |- (s4);
+  \draw[sig] (s4) -- ++(0,-0.9) -| node[pos=0.97,left] {$-$} (s1);
+  \node[below=0.15cm of s4,anchor=north west,xshift=0.1cm] {\small $P(s)\vb d+\vb n$};
+\end{tikzpicture}
+\caption{Internal model control. The inner copy of $P(s)$ cancels the plant's response to $\vb u$, so the signal fed back is $P(s)\vb d+\vb n$: only the disturbances.}
+\label{fig:imc}
+\end{figure}
+
+The figure shows why everything is affine. The signal entering $\Theta(s)$ is
+\begin{equation}\label{eq:imc-residual}
+  \vb e+P(s)\vb u = \vb r-(\vb y+\vb n)+P(s)\vb u = \vb r - P(s)\vb d-\vb n .
+\end{equation}
+It depends only on exogenous signals. The model cancels the plant's response to $\vb u$ exactly, so the controller's own action never returns to it. In effect $\Theta(s)$ runs open loop on a signal that the loop cannot influence. A filter acting on a fixed signal gives outputs that are linear in the filter, and this is the affine dependence in \eqref{eq:stable-H}. \Cref{thm:signal-form} shows that the same mechanism, with a stable filtered version of the residual, works for unstable plants.
+
+\section{Design in \texorpdfstring{$\Theta$}{Theta}}
+
+Since $\To(s)=P(s)\Theta(s)$, the complementary sensitivity is a stable multiple of the plant. Every nonminimum-phase zero of $P(s)$ is therefore a zero of $\To(s)$, for every stabilizing controller. Feedback cannot remove it. Everything else about $\To(s)$ is free.
+
+\begin{example}[Internal model design]\label{ex:imc}
+Let $P(s)=\dfrac{2-s}{(s+1)(s+3)}$. Split off the nonminimum-phase zero:
+\begin{equation*}
+  P(s) = \frac{2-s}{2+s}\cdot\frac{s+2}{(s+1)(s+3)} .
+\end{equation*}
+The first factor is \emph{all-pass}: its magnitude on the imaginary axis is $\abs{(2-j\omega)/(2+j\omega)}=1$ for every $\omega$. The second factor is stable and has no zeros in $\{\operatorname{Re}s\ge0\}$. Invert the second factor and roll it off with a filter of time constant $\lambda>0$:
+\begin{equation*}
+  \Theta(s) = \frac{(s+1)(s+3)}{(s+2)(\lambda s+1)} .
+\end{equation*}
+Then $\Theta(s)\in\RHinf$ and
+\begin{equation*}
+  \To(s) = P(s)\Theta(s) = \frac{2-s}{(s+2)(\lambda s+1)},\qquad
+  K(s) = \Theta(s)(1-P(s)\Theta(s))^{-1} = \frac{(s+1)(s+3)}{s\,(\lambda s+2\lambda+2)} .
+\end{equation*}
+The design gives $\To(0)=1$ and $\So(0)=0$, and the controller contains an integrator. The parameter $\lambda$ sets the speed of the loop: $\abs{\To(j\omega)}$ starts to roll off near $\omega=1/\lambda$. The left panel of \cref{fig:stable} shows the trade-off between $\abs{\To(s)}$ and $\abs{\So(s)}$.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_stable_plant.pdf}
+\caption{\Cref{ex:imc} for $\lambda\in\{0.1,0.5,2\}$. Left: $\abs{\To(j\omega)}$ (black) and $\abs{\So(j\omega)}$ (blue). Right: $1/\abs{\Theta(j\omega)}$, the size of additive plant error that the loop is guaranteed to tolerate (\cref{thm:stable-robust}). A faster loop tolerates less error at high frequency.}
+\label{fig:stable}
+\end{figure}
+
+\section{Robustness is a bound on \texorpdfstring{$\Theta$}{Theta}}
+
+Suppose the true plant is $P(s)+\Delta(s)$, where $\Delta(s)\in\RHinf$ is an unknown modeling error, and the controller was designed for $P(s)$.
+
+\begin{theorem}[Additive robustness for stable plants]\label{thm:stable-robust}
+Let $K(s)\in\stab(P)$ have parameter $\Theta(s)$, and let $\Delta(s)\in\RHinf$ satisfy $\norm{\Delta(s)\Theta(s)}_\infty<1$. Then $K(s)$ stabilizes $P(s)+\Delta(s)$, and its parameter for the perturbed plant is
+\begin{equation*}
+  \Theta_\Delta(s) = \Theta(s)\,(I+\Delta(s)\Theta(s))^{-1}.
+\end{equation*}
+\end{theorem}
+
+\begin{proof}
+The key identity is the analogue of \eqref{eq:stable-key}:
+\begin{align*}
+  I+\big(P(s)+\Delta(s)\big)K(s)
+  &= \big[\big(I-P(s)\Theta(s)\big)+\big(P(s)+\Delta(s)\big)\Theta(s)\big]\big(I-P(s)\Theta(s)\big)^{-1}\\
+  &= \big(I+\Delta(s)\Theta(s)\big)\big(I-P(s)\Theta(s)\big)^{-1}.
+\end{align*}
+Since $\norm{\Delta(s)\Theta(s)}_\infty<1$, the matrix $I+\Delta(s)\Theta(s)$ has an inverse in $\RHinf$, given by the Neumann series \cite[Lemma~2.2.3]{Vid11a}. In particular it is biproper, so the perturbed loop is well-posed. Then $K(s)\big(I+(P(s)+\Delta(s))K(s)\big)^{-1}=\Theta(s)(I-P(s)\Theta(s))^{-1}(I-P(s)\Theta(s))(I+\Delta(s)\Theta(s))^{-1}=\Theta(s)(I+\Delta(s)\Theta(s))^{-1}$, which is stable. Since $P(s)+\Delta(s)$ is stable, \cref{cor:onestable}(b) completes the proof.
+\end{proof}
+
+For a single-input single-output plant the condition reads
+\begin{equation*}
+  \abs{\Delta(j\omega)} < \frac{1}{\abs{\Theta(j\omega)}}\quad\text{for all }\omega\in\R\cup\{\infty\}.
+\end{equation*}
+So $1/\abs\Theta(s)$ is a frequency-by-frequency budget for model error. The budget cannot be enlarged. Let $r\in\RHinf$ be a weight. If $\abs{\Theta(j\omega_0)}\abs{r(j\omega_0)}>1$ at some frequency $\omega_0$, then some plant $\tilde P(s)$ with the same number of unstable poles as $P(s)$ and $\abs{\tilde P(j\omega)-P(j\omega)}<\abs{r(j\omega)}$ for all $\omega$ is not stabilized by $K(s)$ \cite[Thm.~7.4.1]{Vid11b}. The right panel of \cref{fig:stable} plots this budget for \cref{ex:imc}. A small $\lambda$ gives a fast loop but needs $\abs\Theta(s)$ large at high frequency, and so tolerates little high-frequency model error.
+
+\section{The algebraic view}
+
+The map $\Theta(s)\mapsto K(s)=\Theta(s)(I-P(s)\Theta(s))^{-1}$ is a linear fractional map. It sends the vector space $\RHinf^{m\times p}$, minus the parameters for which $I-P(s)\Theta(s)$ is not biproper, onto $\stab(P)$. The set $\stab(P)$ is not closed under addition, but its image under $K(s)\mapsto K(s)\So(s)$ is a vector space.
+
+For a single-input single-output plant, \cref{cor:stable-gang} gives an exact description of the achievable complementary sensitivities:
+\begin{equation*}
+  \{\To(s) : K(s)\in\stab(P)\} = P(s)\cdot\RHinf = (P(s)),
+\end{equation*}
+the principal ideal of $\RHinf$ generated by $P(s)$, up to the condition at infinity. In $\RHinf$, membership in $(P(s))$ means vanishing at every zero of $P(s)$ in $\Cpe$, with at least the same multiplicity \cite[\S2.1]{Vid11a}. So the algebraic statement "$\To(s)\in(P(s))$" and the control statement "the closed loop keeps every nonminimum-phase zero of the plant" are the same statement. \Cref{sec:alg7} extends this to unstable plants, where a second ideal appears for the poles.
+

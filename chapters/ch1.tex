@@ -1,0 +1,124 @@
+\chapter{Signals and Transfer Matrices}\label{ch:signals}
+
+
+This chapter fixes the objects that the rest of the book manipulates: signals, real-rational transfer matrices, and the stable transfer matrices $\RHinf$ and $\RHtwo$. It also introduces the two plants that run through every chapter. The algebraic view at the end records the one fact that drives the whole theory: $\RHinf$ is a ring, and every plant is a ratio of its elements.
+
+\section{Signals}
+
+A \emph{signal} is a measurable function $\vb x:[0,\infty)\to\R^k$. Its \emph{energy} is
+\begin{equation*}
+  \norm{\vb x}_2^2 := \int_0^\infty \norm{\vb x(t)}^2\,dt ,
+\end{equation*}
+where $\norm{\cdot}$ is the Euclidean norm on $\R^k$. We write $\mathcal L_2[0,\infty)$ for the signals of finite energy. For such a signal, the Laplace transform
+\begin{equation*}
+  \hat{\vb x}(s) := \int_0^\infty e^{-st}\,\vb x(t)\,dt
+\end{equation*}
+converges for every $s$ with $\operatorname{Re}s>0$, by the Cauchy--Schwarz inequality. It has boundary values $\hat{\vb x}(j\omega)$ on the imaginary axis, and Parseval's identity holds:
+\begin{equation*}
+  \norm{\vb x}_2^2 = \frac{1}{2\pi}\int_{-\infty}^{\infty}\norm{\hat{\vb x}(j\omega)}^2\,d\omega
+\end{equation*}
+\cite[\S4.3]{ZDG96}. So energy can be computed one frequency at a time. From here on we work with transforms, and we drop the hat: the same bold symbol denotes a signal and its transform.
+
+A finite-dimensional linear time-invariant system with input $\vb u$ and output $\vb y$, started at rest, acts on transforms by multiplication: $\vb y = G(s)\vb u$. The matrix $G(s)$ is its transfer matrix.
+
+\section{Real-rational transfer matrices}
+
+Let $\Rs$ be the real rational functions in $s$, and $\Rs^{a\times b}$ the $a\times b$ matrices with entries in $\Rs$. All transfer matrices in this book belong to some $\Rs^{a\times b}$.
+
+\begin{definition}[Properness]
+$G(s)\in\Rs^{a\times b}$ is \emph{proper} if the limit $G(\infty):=\lim_{s\to\infty}G(s)$ exists, and \emph{strictly proper} if moreover $G(\infty)=0$. A square proper $G(s)$ is \emph{biproper} if $G(\infty)$ is invertible.
+\end{definition}
+
+A proper system has a direct feedthrough $G(\infty)$ and no differentiators. Every physical plant and controller in this book is proper. The \emph{relative degree} of a scalar $g(s)=\alpha(s)/\beta(s)$, with polynomials $\alpha\neq0$ and $\beta$, is $\deg\beta-\deg\alpha$.
+
+\begin{definition}[Poles and zeros]
+A \emph{pole} of $G(s)\in\Rs^{a\times b}$ is a pole of some entry of $G(s)$. The \emph{normal rank} of $G(s)$ is $\max_s\operatorname{rank}G(s)$. A point $z\in\C$ that is not a pole of $G(s)$ is a \emph{zero} of $G(s)$ if $\operatorname{rank}G(z)$ is less than the normal rank. For a scalar $g(s)$, the point $\infty$ is a zero of $g(s)$ of multiplicity equal to the relative degree of $g(s)$.
+\end{definition}
+
+For a square $G(s)$ of full normal rank, a point $z$ that is not a pole is a zero exactly when $\det G(z)=0$. A zero of a matrix need not be a zero of any of its entries (\cref{ex:mimo}).
+
+We write
+\begin{equation*}
+  \Cpe := \{s\in\C:\operatorname{Re}s\ge0\}\cup\{\infty\}
+\end{equation*}
+for the closed right half-plane together with the point at infinity. Poles and zeros in $\Cpe$ are the ones that matter for feedback. Zeros in $\Cpe$ other than $\infty$ are called \emph{nonminimum-phase}.
+
+\begin{example}[The SISO running plant]\label{ex:siso}
+Throughout the book,
+\begin{equation*}
+  P(s) = \frac{2-s}{(s-1)(s+1)} .
+\end{equation*}
+It is strictly proper. Its poles are $1$ and $-1$, so it is unstable. Its zeros in $\Cpe$ are $2$, a nonminimum-phase zero, and $\infty$, of multiplicity one. An unstable pole and a nonminimum-phase zero close together make a plant hard to control. \Cref{ch:design} makes this precise.
+\end{example}
+
+\begin{example}[The $2\times2$ running plant]\label{ex:mimo}
+Throughout the book,
+\begin{equation*}
+  P(s)=\begin{bmatrix} \dfrac{1}{s-1} & \dfrac{2}{s+4}\\[2ex] \dfrac{1}{s-1} & \dfrac{1}{s+1}\end{bmatrix}.
+\end{equation*}
+Its poles are $1$, $-1$, and $-4$. The unstable pole $1$ appears only in the first column, which equals $(1,1)\T/(s-1)$. A direct computation gives
+\begin{equation*}
+  \det P(s) = -\frac{s-2}{(s-1)(s+1)(s+4)} .
+\end{equation*}
+So $s=2$ is a zero of $P(s)$, although no entry of $P(s)$ vanishes there: $P(2)=\left[\begin{smallmatrix}1&1/3\\ 1&1/3\end{smallmatrix}\right]$ has rank one.
+\end{example}
+
+\section{Stable transfer matrices}
+
+\begin{definition}[$\RHinf$ and $\RHtwo$]
+$\RHinf^{a\times b}$ is the set of proper $G(s)\in\Rs^{a\times b}$ with no poles in $\{\operatorname{Re}s\ge0\}$. $\RHtwo^{a\times b}$ is the subset of strictly proper elements of $\RHinf^{a\times b}$. We drop dimensions when they are clear.
+\end{definition}
+
+A transfer matrix lies in $\RHinf$ exactly when bounded inputs produce bounded outputs. We call its elements \emph{stable}. The two norms we use are
+\begin{equation*}
+  \norm{G(s)}_\infty := \sup_{\omega\in\R}\sigmax\big(G(j\omega)\big),
+  \qquad
+  \norm{G(s)}_2^2 := \frac{1}{2\pi}\int_{-\infty}^{\infty}\tr\big(G(j\omega)^*G(j\omega)\big)\,d\omega ,
+\end{equation*}
+where $\sigmax$ is the largest singular value and $^*$ the conjugate transpose. The first is finite on $\RHinf$, and the second on $\RHtwo$.
+
+\begin{proposition}[What the norms measure {\cite[\S\S4.3--4.5]{ZDG96}}]\label{prop:norms}
+Let $G(s)\in\RHinf$.
+\begin{enumerate}[label=(\alph*)]
+  \item $\norm{G(s)}_\infty = \sup\{\norm{G(s)\vb u}_2 : \norm{\vb u}_2\le1\}$. It is the worst-case energy gain.
+  \item $\norm{G(s)}_\infty = \sup\{\sigmax(G(s)):\operatorname{Re}s\ge0\}$. This is the maximum modulus principle \cite[(2.2.16)]{Vid11a}.
+\end{enumerate}
+\end{proposition}
+
+Part (b) is the source of the hard limits in \cref{ch:design}, starting with \cref{thm:peak}. A stable function cannot be large inside the right half-plane without being at least as large somewhere on the imaginary axis.
+
+\section{State-space realizations}
+
+Every proper $G(s)$ has a \emph{realization}
+\begin{equation*}
+  G(s)=C(sI-A)^{-1}B+D
+\end{equation*}
+with real matrices $(A,B,C,D)$. A square real matrix is \emph{Hurwitz} if all its eigenvalues have negative real part. The pair $(A,B)$ is \emph{stabilizable} if $A-BF$ is Hurwitz for some matrix $F$, and $(A,C)$ is \emph{detectable} if $A-LC$ is Hurwitz for some matrix $L$. The \emph{McMillan degree} of $G(s)$ is the smallest dimension of $A$ among its realizations. A realization of that dimension is \emph{minimal}.
+
+Realizations appear in three places: the closed-loop state matrix of \cref{ch:stability}, the explicit coprime factors of \cref{sec:ss-factors}, and the observer form of \cref{sec:time}. In the last two the plant is $P(s)=C(sI-A)^{-1}B$. The controller is always $K(s)$, so the letter $C$ is free for the output matrix.
+
+\section{The algebraic view}\label{sec:alg1}
+
+Sums and products of stable transfer functions are stable. In control terms: parallel and series connections of stable systems are stable. So $\RHinf$ is closed under the operations that build feedback systems, and this is what makes it a ring.
+
+\begin{proposition}[$\RHinf$ as a ring]\label{prop:ring}
+\begin{enumerate}[label=(\alph*)]
+  \item $\RHinf$ (scalar) is a commutative ring with identity and without zero divisors. That is, it is an integral domain.
+  \item Its field of fractions is $\Rs$. Every plant is a ratio of two stable transfer functions.
+  \item $g(s)\in\RHinf$ is a unit (has an inverse in $\RHinf$) if and only if $g(s)$ has no zeros in $\Cpe$. That is, $g(s)$ is biproper and has no zeros in $\{\operatorname{Re}s\ge0\}$.
+  \item A square $G(s)\in\RHinf^{k\times k}$ has an inverse in $\RHinf^{k\times k}$ if and only if $\det G(s)$ is a unit of $\RHinf$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $\RHinf$ is a subring of the field $\Rs$, so it has no zero divisors.
+
+(b) Let $h(s)=\alpha(s)/\beta(s)$ with polynomials $\alpha,\beta$, and let $k:=\max(\deg\alpha,\deg\beta)$. Then $h(s)=f(s)/g(s)$ with $f(s):=\alpha(s)/(s+1)^k$ and $g(s):=\beta(s)/(s+1)^k$, and both lie in $\RHinf$ \cite[\S2.1]{Vid11a}.
+
+(c) The inverse $1/g(s)$ is proper exactly when $g(\infty)\neq0$. It has no poles in $\{\operatorname{Re}s\ge0\}$ exactly when $g(s)$ has no zeros there.
+
+(d) If $G(s)^{-1}\in\RHinf$, then $\det G(s)\cdot\det G(s)^{-1}=1$ with both factors in $\RHinf$. Conversely, $G(s)^{-1}=(\det G(s))^{-1}\operatorname{adj}G(s)$, and the adjugate has entries in $\RHinf$.
+\end{proof}
+
+Part (b) is the starting point of the factorization approach \cite[Ch.~1]{Vid11a}. Stable systems form a ring, plants form its field of fractions, and feedback design becomes arithmetic in the ring. Part (c) names the systems that can be inverted without losing stability: the biproper ones with no zeros in $\{\operatorname{Re}s\ge0\}$. Matrices that satisfy (d) are called \emph{unimodular}.
+
