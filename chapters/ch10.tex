@@ -62,7 +62,14 @@ This proves \eqref{eq:M-lqr}. \Cref{eq:Si-factored} is \cref{cor:gang}. For a si
 \begin{equation*}
   \Si(s)=M(s)\,Y(s),\qquad Y(s)=I+F(sI-A_L)^{-1}B .
 \end{equation*}
-Nothing bounds $Y(s)$. It involves the product of the control gain $F$ and the filter resolvent, and both grow with $q$ in \cref{ex:doyle}. The table shows $\norm{Y}_\infty$ tracking $\norm{\Ti}_\infty=\norm{I-MY}_\infty$ almost exactly. The guaranteed margins of LQR are still present in $M(s)$. The observer factor $Y(s)$ destroys them.
+Nothing bounds $Y(s)$. It involves the product of the control gain $F$ and the filter resolvent, and both grow with $q$ in \cref{ex:doyle}. The table shows $\norm{Y}_\infty$ tracking $\norm{\Ti}_\infty=\norm{I-MY}_\infty$ almost exactly. The guaranteed margins of LQR are still present in $M(s)$. The observer factor $Y(s)$ destroys them. \Cref{fig:sens-factors} shows this for $q=100$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_sens_factors.pdf}
+\caption{The factorization $\Si(s)=M(s)Y(s)$ of \cref{prop:lqr-sens} for \cref{ex:doyle} with $q=100$. The LQR factor stays below $1$. The observer factor reaches $150$ at low frequency, and the input sensitivity follows it.}
+\label{fig:sens-factors}
+\end{figure}
 
 \begin{remark}[Loop transfer recovery]
 The classical fix, loop transfer recovery \cite{DS79}, keeps $\Theta(s)=0$ and changes the filter. It adds fictitious process noise at the plant input, which moves the center $K_0(s)$ so that $Y(s)\to I$, and hence $\Si(s)\to M(s)$. This works when $P(s)$ has no zeros in $\Cpe$. The cost is that the controller is no longer optimal for the true noise. The approach below keeps the center at the LQG controller and moves $\Theta(s)$ instead. Its cost is then exactly $\norm{R^{1/2}\Theta V^{1/2}}_2^2$.

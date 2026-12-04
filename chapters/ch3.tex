@@ -10,8 +10,15 @@ Let $P(s)=1/(s-1)$ and $K(s)=(s-1)/(s+1)$. The controller cancels the unstable p
 \begin{equation*}
   S(s)=\frac{s+1}{s+2},\qquad T(s)=\frac{1}{s+2},\qquad K(s)S(s)=\frac{s-1}{s+2},\qquad P(s)S(s)=\frac{s+1}{(s-1)(s+2)} .
 \end{equation*}
-The reference response $T(s)$ is stable, and so are $S(s)$ and $K(s)S(s)$. But $P(s)S(s)$ has a pole at $s=1$. A bounded input disturbance $\vb d$ produces an unbounded plant output. The cancellation hid the unstable pole from the reference. It did not remove it.
+The reference response $T(s)$ is stable, and so are $S(s)$ and $K(s)S(s)$. But $P(s)S(s)$ has a pole at $s=1$. A bounded input disturbance $\vb d$ produces an unbounded plant output. The cancellation hid the unstable pole from the reference. It did not remove it. \Cref{fig:hidden} simulates both responses.
 \end{example}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_hidden.pdf}
+\caption{\Cref{ex:cancel}. The response to a reference step settles. A small input disturbance makes the output grow without bound.}
+\label{fig:hidden}
+\end{figure}
 
 The cure is to require every closed-loop map to be stable. By \eqref{eq:all-maps}, every closed-loop map is built from the four blocks of $\Hcl(s)$. So it is enough to ask that $\Hcl(s)$ be stable.
 

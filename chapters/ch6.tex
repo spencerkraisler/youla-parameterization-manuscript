@@ -332,7 +332,32 @@ The controller $K_\Theta(s)$ is
 The observer gives $\hat{\vb x}=(sI-A_L)^{-1}\big(B\vb u+L(\vb y+\vb n)\big)$, so $\bs\varepsilon=\Mt(s)(\vb y+\vb n)-\Nt(s)\vb u=-\bs\nu$. Also $Y(s)\vb u-X(s)\vb e=\vb u+F(sI-A_L)^{-1}\big(B\vb u+L(\vb y+\vb n)\big)=\vb u+F\hat{\vb x}$. By \cref{thm:signal-form}(b), $\vb u=K_\Theta(s)\vb e$ if and only if $\vb u+F\hat{\vb x}=\Theta(s)\bs\nu=-\Theta(s)\bs\varepsilon$.
 \end{proof}
 
-The controller is an observer with state feedback, plus one extra block. The observer's output error $\bs\varepsilon$ is the residual of \cref{thm:signal-form}, up to sign. The parameter $\Theta(s)$ filters it and adds the result to the state-feedback command. With $\Theta(s)=0$ we recover the central controller of \cref{cor:central}. The order of $K_\Theta(s)$ is at most $n$ plus the McMillan degree of $\Theta(s)$. In Part II, where $F$ and $L$ are the LQR and Kalman gains, $\bs\varepsilon$ becomes the Kalman filter's innovation.
+The controller is an observer with state feedback, plus one extra block. The observer's output error $\bs\varepsilon$ is the residual of \cref{thm:signal-form}, up to sign. The parameter $\Theta(s)$ filters it and adds the result to the state-feedback command. With $\Theta(s)=0$ we recover the central controller of \cref{cor:central}. The order of $K_\Theta(s)$ is at most $n$ plus the McMillan degree of $\Theta(s)$. In Part II, where $F$ and $L$ are the LQR and Kalman gains, $\bs\varepsilon$ becomes the Kalman filter's innovation. \Cref{fig:observer-form} draws the controller.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \node[sum] (su) at (0,0) {};
+  \node[blk] (P) at (2.6,0) {$P(s)$};
+  \node[sum] (sn) at (4.4,0) {};
+  \node (n) at (4.4,0.9) {$\vb n$};
+  \node[blk,align=center,minimum width=2.6cm,minimum height=1.6cm] (O) at (2.6,-2.2) {observer\\[1pt]$(A,B,C,L)$};
+  \node[blk] (F) at (0,-1.75) {$F$};
+  \node[blk] (Th) at (0,-2.65) {$\Theta(s)$};
+  \draw[sig] (su) -- node[above,pos=0.35] {$\vb u$} coordinate[pos=0.5] (tu) (P);
+  \draw[sig] (P) -- node[above] {$\vb y$} (sn);
+  \draw[sig] (n) -- (sn);
+  \draw[sig] (sn) -- ++(0.9,0) node[right] {$\vb y+\vb n$};
+  \draw[sig] (tu) |- ++(0,-0.6) -| ($(O.north)+(-0.5,0)$);
+  \draw[sig] ($(sn)+(0.55,0)$) |- ++(0,-0.6) -| ($(O.north)+(0.5,0)$);
+  \draw[sig] (O.west |- F) -- node[above] {$\hat{\vb x}$} (F);
+  \draw[sig] (O.west |- Th) -- node[below] {$\bs\varepsilon$} (Th);
+  \draw[sig] (F) -- node[right,pos=0.85] {$-$} (su);
+  \draw[sig] (Th.west) -- ++(-0.6,0) |- node[above,pos=0.85] {$-$} (su);
+\end{tikzpicture}
+\caption{The observer form of \cref{thm:observer-form}. The observer produces the state estimate $\hat{\vb x}$ and the innovation $\bs\varepsilon$. State feedback acts on $\hat{\vb x}$. The Youla parameter acts on $\bs\varepsilon$ only, a signal the loop cannot change.}
+\label{fig:observer-form}
+\end{figure}
 
 \section{The algebraic view}
 

@@ -108,7 +108,14 @@ $\Theta(s)=0$ is the unique minimizer of $J(K_\Theta)$ over $\Theta(s)\in\RHinf^
 \end{equation*}
 \end{corollary}
 
-This is the classical solution \cite[Thm.~14.7]{ZDG96}. Here it is an instance of \cref{thm:h2-projection}: with $T_2(s)=U(s)R^{-1/2}$ inner and $T_3(s)=V^{-1/2}E(s)$ co-inner, Steps 1 and 2 say that $\Gamma(s)$ has no stable part, so the projection is $\Theta_{\mathrm{opt}}(s)=0$. For Doyle's example of \cref{sec:doyle}, the formula for $J_\star$ agrees with a direct Lyapunov computation of the closed-loop cost to all printed digits, and \eqref{eq:lqg-cost-identity} agrees with it for a random plant and a random $\Theta(s)$ to $10^{-14}$.
+This is the classical solution \cite[Thm.~14.7]{ZDG96}. Here it is an instance of \cref{thm:h2-projection}: with $T_2(s)=U(s)R^{-1/2}$ inner and $T_3(s)=V^{-1/2}E(s)$ co-inner, Steps 1 and 2 say that $\Gamma(s)$ has no stable part, so the projection is $\Theta_{\mathrm{opt}}(s)=0$. For Doyle's example of \cref{sec:doyle}, the formula for $J_\star$ agrees with a direct Lyapunov computation of the closed-loop cost to all printed digits, and \eqref{eq:lqg-cost-identity} agrees with it for a random plant and a random $\Theta(s)$ to $10^{-14}$. \Cref{fig:cost-parabola} shows the identity along one line of parameters, $\Theta(s)=\epsilon\,\Theta_1(s)$, for Doyle's example with $q=100$ and $\Theta_1(s)=c/(s+1)$. Here $c$ is chosen so that $\norm{\Theta_1}_2^2=J_\star/2$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_cost_parabola.pdf}
+\caption{The cost identity \eqref{eq:lqg-cost-identity} along $\Theta(s)=\epsilon\,\Theta_1(s)$. The cost is a parabola in $\epsilon$ with its minimum at $\epsilon=0$, the LQG controller. The constant terms form the floor. The dots are closed-loop costs computed directly.}
+\label{fig:cost-parabola}
+\end{figure}
 
 \section{Interpretation}
 

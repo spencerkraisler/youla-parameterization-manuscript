@@ -64,7 +64,26 @@ Integrating over $\omega$ gives $\norm F_2^2=\norm{\para T_2F}_2^2+\norm{(I-T_2\
 Apply the first identity to $F=T_1-T_2\Theta T_3$. Since $(I-T_2\para T_2)T_2=0$, the second term is $\norm{(I-T_2\para T_2)T_1}_2^2$, which does not involve $\Theta$. The first term is $\norm G_2^2$ with $G:=\para T_2T_1-\Theta T_3$. Apply the second identity to $G$. Since $T_3(I-\para T_3T_3)=0$, it splits into $\norm{\para T_2T_1(I-\para T_3T_3)}_2^2$ and $\norm{\Gamma-\Theta}_2^2$. Finally, $\Gamma(s)\in\RLtwo$, because $T_1(s)$ is strictly proper and stable and $\para T_2(s)$, $\para T_3(s)$ have no poles on the imaginary axis. By \eqref{eq:split}, $\Gamma-\Theta=[\Gamma]_-+([\Gamma]_+-\Theta)$ is a sum of orthogonal terms.
 \end{proof}
 
-The proof is Pythagoras, used three times. The inner factor $T_2(s)$ moves the error into a space where $\Theta(s)$ acts directly. What $\Theta(s)$ cannot reach splits into three orthogonal pieces. The first two are the parts of $T_1(s)$ outside the range of $T_2(s)$ and $T_3(s)$. The third, $[\Gamma]_-(s)$, is the part that only an unstable parameter could cancel. Part II applies this theorem to LQG, where the minimum is the optimal cost and the minimizer is $\Theta(s)=0$.
+The proof is Pythagoras, used three times. The inner factor $T_2(s)$ moves the error into a space where $\Theta(s)$ acts directly. What $\Theta(s)$ cannot reach splits into three orthogonal pieces. The first two are the parts of $T_1(s)$ outside the range of $T_2(s)$ and $T_3(s)$. The third, $[\Gamma]_-(s)$, is the part that only an unstable parameter could cancel. Part II applies this theorem to LQG, where the minimum is the optimal cost and the minimizer is $\Theta(s)=0$. \Cref{fig:projection} draws the last step.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.0]
+  \draw[->,thick] (-0.3,0) -- (5,0) node[right] {$\RHtwo$};
+  \draw[->,thick] (0,-0.3) -- (0,2.6) node[above] {$\RHtwo^\perp$};
+  \coordinate (G) at (3.6,2.0);
+  \coordinate (Gp) at (3.6,0);
+  \coordinate (Th) at (1.7,0);
+  \draw[->,thick] (0,0) -- (G) node[above right] {$\Gamma$};
+  \draw[dashed] (G) -- node[right] {$[\Gamma]_-$} (Gp);
+  \draw (3.4,0) -- (3.4,0.2) -- (3.6,0.2);
+  \draw[dotted,thick] (Th) -- node[below right,pos=0.55] {$\Gamma-\Theta$} (G);
+  \fill (Gp) circle (1.5pt) node[below] {$[\Gamma]_+=\Theta_{\mathrm{opt}}$};
+  \fill (Th) circle (1.5pt) node[below] {$\Theta$};
+\end{tikzpicture}
+\caption{The last step of the proof of \cref{thm:h2-projection}. The parameter $\Theta$ can only move along $\RHtwo$. The distance from $\Theta$ to $\Gamma$ is smallest at the orthogonal projection $[\Gamma]_+$, and what remains is $[\Gamma]_-$.}
+\label{fig:projection}
+\end{figure}
 
 When $T_2(s)$ or $T_3(s)$ is not inner, one first factors it as an inner function times a unit of $\RHinf$, and absorbs the unit into the parameter \cite[\S13.7]{ZDG96}. This changes neither the set of achievable maps nor the minimum.
 
