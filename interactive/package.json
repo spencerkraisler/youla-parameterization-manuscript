@@ -1,0 +1,6 @@
+{
+  "name": "youla-interactive",
+  "private": true,
+  "description": "Build checks for the interactive edition",
+  "devDependencies": { "katex": "0.16.22" }
+}

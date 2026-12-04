@@ -6,6 +6,8 @@ Spencer Kraisler — draft.
 
 Every push to `main` compiles the book, commits the new `youla.pdf` to the repository, and publishes a release. Earlier versions are in the history of `youla.pdf` and under Releases. If you edit locally, run `git pull` before pushing, since the build adds a commit.
 
+**Interactive edition:** [interactive/dist/index.html](interactive/dist/index.html) (also at [releases/latest](../../releases/latest/download/youla-interactive.html)). The same book as one web page, built from the same `.tex` files, with four applets and a tutor that answers from the LaTeX source. The tutor works when the page is opened in Claude. See [interactive/README.md](interactive/README.md).
+
 ## Contents
 - Part I — The Loop and Its Parameter (Ch. 1–7)
 - Part II — LQG and the Youla Parameter (Ch. 8–10)

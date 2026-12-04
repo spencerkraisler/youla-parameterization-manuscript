@@ -1,4 +1,4 @@
-name: Build and publish PDF
+name: Build and publish PDF and interactive edition
 
 on:
   push:
@@ -22,12 +22,37 @@ jobs:
       - name: Rename PDF
         run: mv main.pdf youla.pdf
 
+      # The interactive edition is built from the same .tex files, using the .aux files of the build above.
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build the interactive edition
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq pandoc poppler-utils python3-pil
+          (cd interactive && npm ci --silent)
+          node interactive/test_applets.js
+          set +e
+          python3 interactive/build.py
+          code=$?
+          set -e
+          if [ $code -eq 3 ]; then
+            # a TikZ figure changed: install TeX Live and convert it
+            sudo apt-get install -y -qq texlive-latex-extra texlive-pictures texlive-fonts-recommended
+            python3 interactive/build.py
+          elif [ $code -ne 0 ]; then
+            exit $code
+          fi
+          cp interactive/dist/index.html youla-interactive.html
+
       - name: Commit PDF to the repository
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add youla.pdf
-          git diff --cached --quiet || git commit -m "Update youla.pdf from ${GITHUB_SHA::7} [skip ci]"
+          git add youla.pdf interactive/dist/index.html interactive/figs
+          git diff --cached --quiet || git commit -m "Update youla.pdf and interactive edition from ${GITHUB_SHA::7} [skip ci]"
           git push
 
       - name: Publish release
@@ -36,5 +61,7 @@ jobs:
           tag_name: v${{ github.run_number }}
           name: Draft ${{ github.run_number }} (${{ github.sha }})
           body: "Built from commit ${{ github.sha }}. The latest PDF is always at /releases/latest/download/youla.pdf"
-          files: youla.pdf
+          files: |
+            youla.pdf
+            youla-interactive.html
           make_latest: true
