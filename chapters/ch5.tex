@@ -3,11 +3,11 @@
 
 For a stable plant, \cref{ch:stable} used $P(s)$ itself as a stable object and built the parameter from it. An unstable plant is not stable, so that construction fails. The remedy is to write the plant as a ratio of two stable transfer matrices, a stable numerator and a stable denominator, chosen so that nothing unstable cancels between them. This chapter constructs such factorizations, explains what the factors mean as signals, and builds them from a state-space model.
 
-\section{Why factor}
+\section{Motivation}
 
 Let $P(s)$ be unstable. By \eqref{eq:all-maps}, the closed-loop map $\To(s)=P(s)\cdot K(s)\So(s)$ must be stable. So $K(s)\So(s)$ cannot be an arbitrary stable matrix. It must cancel every unstable pole of $P(s)$ in the product $P(s)\cdot K(s)\So(s)$. These are interpolation constraints, and \cref{thm:interp} states them exactly. Coprime factors build them into the parameterization automatically. The denominator factor vanishes at the unstable poles, and the numerator factor vanishes at the nonminimum-phase zeros.
 
-\section{The scalar case}
+\section{Scalar plants}
 
 \begin{definition}[Coprime factorization, scalar]\label{def:coprime-siso}
 Two functions $N(s),M(s)\in\RHinf$ are \emph{coprime} if there exist $X(s),Y(s)\in\RHinf$ with
@@ -70,7 +70,7 @@ To find a Bezout pair, evaluate $X(s)N(s)+Y(s)M(s)=1$ where $M(s)$ vanishes. At 
 The factor $s-1$ cancels because $X(s)$ was chosen to satisfy the interpolation condition at $s=1$. So $X(s)=4$ and $Y(s)=(s+7)/(s+1)$ are stable and satisfy the Bezout identity. Note that $X(s)/Y(s)=4(s+1)/(s+7)$ is the controller $K_0(s)$ of \cref{ex:siso-gang}. This is not a coincidence (\cref{cor:factorstab}).
 \end{example}
 
-\section{The factors as signals}
+\section{The graph of a plant}
 
 A coprime factorization has a direct meaning in terms of signals. An unstable plant still has some stable input--output pairs. The factors list them all.
 
@@ -113,7 +113,7 @@ and $N(s)\bs\zeta=N(s)M(s)^{-1}\vb u=\vb y$.
 
 \Cref{fig:graph} shows the construction. Here $\bs\zeta$ is a latent signal that drives both the plant input and the plant output. In the scalar case, at an unstable pole $p$ of $P(s)$ we have $M(p)=0$. So every stable input $\vb u=M(s)\bs\zeta$ that produces a stable output vanishes at $p$: its zero cancels the plant's pole. The factor $M(s)$ shapes inputs so that they do not excite the instability. The factor $N(s)$ then shows what the plant does with them.
 
-\section{The matrix case}
+\section{Matrix plants}
 
 For matrices, the order of multiplication matters, and there are two factorizations.
 
@@ -219,7 +219,7 @@ With the factors of \cref{ex:mimo-coprime}, the construction in the proof of \cr
 One checks that \eqref{eq:double-bezout} holds and that $\Xt(s)\Yt(s)^{-1}=\operatorname{diag}(2,0)=Y(s)^{-1}X(s)$.
 \end{example}
 
-\section{Coprime factors from a state-space model}\label{sec:ss-factors}
+\section{State-space construction}\label{sec:ss-factors}
 
 For a plant given in state space, all eight factors can be written down at once. Let $P(s)$ be strictly proper, with minimal realization
 \begin{equation*}

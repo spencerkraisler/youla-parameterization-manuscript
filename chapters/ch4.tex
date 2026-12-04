@@ -1,4 +1,4 @@
-\chapter{Stable Plants: The Parameter Appears}\label{ch:stable}
+\chapter{Stable Plants}\label{ch:stable}
 
 
 For a stable plant the whole theory fits in a few lines. One closed-loop map, $K(s)\So(s)$, can be chosen freely among stable transfer matrices. The controller can be recovered from it, and every other closed-loop map is affine in it. This map is the Youla parameter $\Theta(s)$. This chapter develops it for stable plants, where it has a direct physical meaning. \Cref{ch:coprime,ch:youla} extend it to all plants.
@@ -7,7 +7,7 @@ For a stable plant the whole theory fits in a few lines. One closed-loop map, $K
 In this chapter $P(s)\in\RHinf^{p\times m}$.
 \end{standing}
 
-\section{The parameterization}
+\section{Parameterization of stabilizing controllers}
 
 \begin{theorem}[All stabilizing controllers of a stable plant {\cite[Cor.~5.2.8]{Vid11a}, \cite[Thm.~12.7]{ZDG96}}]\label{thm:stable-youla}
 The map
@@ -34,7 +34,7 @@ The two constructions invert each other, so the map is a bijection.
 
 The condition at infinity is mild. It holds automatically when $P(s)$ is strictly proper, because then $P(\infty)=0$. Then \emph{every} stable $\Theta(s)$ gives a stabilizing controller.
 
-\section{Every closed-loop map is affine in \texorpdfstring{$\Theta$}{Theta}}
+\section{Closed-loop maps}
 
 \begin{corollary}[The gang in $\Theta$]\label{cor:stable-gang}
 For $K(s)=\Theta(s)(I-P(s)\Theta(s))^{-1}$,
@@ -60,7 +60,7 @@ Expanding the right side of \eqref{eq:stable-H} block by block gives the four bl
 
 Equation \eqref{eq:stable-H} is the form to remember. The closed loop is a fixed stable matrix plus the parameter, multiplied by a fixed column on the left and a fixed row on the right. \Cref{thm:closed-loop} gives the same form for every plant.
 
-\section{What \texorpdfstring{$\Theta$}{Theta} is as a signal map}
+\section{Internal model control}
 
 By \eqref{eq:all-maps}, $K(s)\So(s)$ is the map from $\vb r$ to $\vb u$. So the Youla parameter of a stable plant is the closed-loop map from the reference to the control signal. Designing $\Theta(s)$ means designing what the actuator does in response to a command.
 
@@ -108,7 +108,7 @@ The figure shows why everything is affine. The signal entering $\Theta(s)$ is
 \end{equation}
 It depends only on exogenous signals. The model cancels the plant's response to $\vb u$ exactly, so the controller's own action never returns to it. In effect $\Theta(s)$ runs open loop on a signal that the loop cannot influence. A filter acting on a fixed signal gives outputs that are linear in the filter, and this is the affine dependence in \eqref{eq:stable-H}. \Cref{thm:signal-form} shows that the same mechanism, with a stable filtered version of the residual, works for unstable plants.
 
-\section{Design in \texorpdfstring{$\Theta$}{Theta}}
+\section{Design example}
 
 Since $\To(s)=P(s)\Theta(s)$, the complementary sensitivity is a stable multiple of the plant. Every nonminimum-phase zero of $P(s)$ is therefore a zero of $\To(s)$, for every stabilizing controller. Feedback cannot remove it. Everything else about $\To(s)$ is free.
 
@@ -136,7 +136,7 @@ The design gives $\To(0)=1$ and $\So(0)=0$, and the controller contains an integ
 \label{fig:stable}
 \end{figure}
 
-\section{Robustness is a bound on \texorpdfstring{$\Theta$}{Theta}}
+\section{Robust stability}
 
 Suppose the true plant is $P(s)+\Delta(s)$, where $\Delta(s)\in\RHinf$ is an unknown modeling error, and the controller was designed for $P(s)$.
 

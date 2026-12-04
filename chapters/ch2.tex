@@ -3,7 +3,7 @@
 
 This chapter sets up the loop that the whole book studies. We name its signals, write its equations as one $2\times2$ block system, and solve that system. Every closed-loop map is built from four transfer matrices, the gang of four. The block system will also give us the definition of internal stability in \cref{ch:stability}.
 
-\section{The loop and its signals}
+\section{Signals and loop equations}
 
 \Cref{fig:loop} shows the loop.
 
@@ -57,7 +57,7 @@ It is convenient to collect the two signals that enter the summing junction befo
 \end{equation*}
 The loop sees the reference and the noise only through $\vb w$. This is why reference tracking and noise rejection compete in a one-degree-of-freedom loop.
 
-\section{The loop as one block equation}
+\section{Block form and well-posedness}
 
 Eliminate $\vb y$ from \eqref{eq:loop-signals}. The error is $\vb e=\vb w-P(s)(\vb u+\vb d)$, and the plant input is $\vb u+\vb d=K(s)\vb e+\vb d$. In block form,
 \begin{equation}\label{eq:loop-block}
@@ -87,7 +87,7 @@ Multiply on the left by an invertible constant matrix:
 Hence the matrix in \eqref{eq:loop-block} is invertible exactly when $I+K(s)P(s)$ is, and its inverse is proper exactly when $(I+K(s)P(s))^{-1}$ is proper. The inverse of a proper square matrix is proper if and only if the matrix is biproper, that is, if and only if $\det(I+K(\infty)P(\infty))\neq0$. Finally, $\det(I+K(s)P(s))=\det(I+P(s)K(s))$.
 \end{proof}
 
-\section{The closed-loop maps}
+\section{Closed-loop transfer matrices}
 
 Define the output and input sensitivities and complementary sensitivities
 \begin{alignat*}{2}
@@ -133,7 +133,7 @@ This is the \emph{gang of four} \cite{AM08}. It describes how the loop responds 
 
 For a $2\times2$ or larger plant, $\So(s)\neq\Si(s)$ in general, because matrices do not commute. The gang of four becomes $\So(s)$, $P(s)\Si(s)$, $K(s)\So(s)$, and $\Si(s)$. These are exactly the four blocks of $\Hcl(s)$. The complementary maps $\To(s)$ and $\Ti(s)$ follow from them.
 
-\section{What the maps mean at each frequency}
+\section{Frequency-domain interpretation}
 
 Fix a frequency $\omega$ and think of a single-input single-output loop.
 \begin{itemize}

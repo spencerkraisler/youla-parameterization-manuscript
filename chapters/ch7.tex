@@ -1,4 +1,4 @@
-\chapter{Design in the \texorpdfstring{$\Theta$}{Theta} Domain}\label{ch:design}
+\chapter{Controller Design in Youla Coordinates}\label{ch:design}
 
 
 \Cref{thm:closed-loop} turns feedback design into a choice of one stable transfer matrix $\Theta(s)$, on which every closed-loop map depends affinely. This chapter uses that fact in three ways. Best achievable performance becomes a projection. Hard limits become interpolation constraints that no $\Theta(s)$ can move. Robustness becomes a norm bound on an affine function of $\Theta(s)$.
@@ -7,7 +7,7 @@
 As in \cref{ch:youla}, $P(s)=N(s)M(s)^{-1}=\Mt(s)^{-1}\Nt(s)$ with the double Bezout identity \eqref{eq:double-bezout}.
 \end{standing}
 
-\section{The achievable closed loops}
+\section{Achievable closed-loop maps}
 
 By \cref{thm:youla,thm:closed-loop}, the loop matrices that internally stabilizing controllers can produce are
 \begin{equation*}
@@ -19,7 +19,7 @@ Apart from the condition at infinity, this is an affine set. So any closed-loop 
 \end{equation}
 over stable $\Theta(s)$, where $T_1(s)$, $T_2(s)$, and $T_3(s)$ are stable and fixed by the plant, the weights, and the central controller. This is the \emph{model-matching problem} \cite[\S6.1]{Vid11b}.
 
-\section{Best \texorpdfstring{$\mathcal H_2$}{H2} performance is a projection}
+\section{\texorpdfstring{$\mathcal H_2$}{H2} model matching}
 
 Solving \eqref{eq:model-matching} in the $\mathcal H_2$ norm needs three facts about rational functions on the imaginary axis.
 
@@ -80,7 +80,7 @@ so $\Theta_{\mathrm{opt}}(s)=\dfrac{1}{3(s+1)}$, and the first two terms of \eqr
 compared with $\norm{T_d}_2=1/\sqrt2\approx0.71$. A numerical evaluation of the integral confirms the value $2/3$. The zero at $s=2$ forces $T(2)=0$. The projection measures what that single constraint costs.
 \end{example}
 
-\section{What no controller can do}
+\section{Fundamental limitations}
 
 \Cref{thm:interp} fixes the closed loop at the plant's unstable poles and nonminimum-phase zeros. By the maximum modulus principle, \cref{prop:norms}(b), values inside the right half-plane bound the values on the imaginary axis. Together they give limits that hold for every stabilizing controller.
 
@@ -114,7 +114,7 @@ where $p_i$ are the poles of $P(s)K(s)$ in the open right half-plane, counted wi
 
 The right side counts the unstable poles of the plant, which no $\Theta(s)$ can change, and those of the controller, which $\Theta(s)$ can add. Sensitivity reduction ($\ln\abs S<0$) at some frequencies must be paid for by amplification at others, and an unstable controller only raises the price. For the running plant with $\Theta(s)=-4$, the controller $K(s)=8(s+1)/(s^2+4s+15)$ is stable and strictly proper. A numerical evaluation of the integral gives $\pi$, as the theorem predicts for the single unstable pole $p=1$.
 
-\section{Robustness is a bound on an affine function of \texorpdfstring{$\Theta$}{Theta}}
+\section{Robust stability}
 
 \Cref{thm:stable-robust} gave a robustness condition for stable plants in terms of $\Theta(s)$ alone. The general version has the same structure.
 

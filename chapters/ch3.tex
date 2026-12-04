@@ -3,7 +3,7 @@
 
 A loop can look stable from the reference and still contain a signal that grows without bound. This chapter defines the right notion of stability, called internal stability, using the loop matrix $\Hcl(s)$ of \cref{prop:H}. Every other test in the book is proved equivalent to this definition.
 
-\section{One stable map is not enough}
+\section{Unstable pole--zero cancellation}
 
 \begin{example}[A hidden instability]\label{ex:cancel}
 Let $P(s)=1/(s-1)$ and $K(s)=(s-1)/(s+1)$. The controller cancels the unstable pole with a zero. Then $1+P(s)K(s)=(s+2)/(s+1)$, and
@@ -15,7 +15,7 @@ The reference response $T(s)$ is stable, and so are $S(s)$ and $K(s)S(s)$. But $
 
 The cure is to require every closed-loop map to be stable. By \eqref{eq:all-maps}, every closed-loop map is built from the four blocks of $\Hcl(s)$. So it is enough to ask that $\Hcl(s)$ be stable.
 
-\section{The definition}
+\section{Definition of internal stability}
 
 \begin{definition}[Internal stability]\label{def:intstab}
 The loop is \emph{internally stable} if it is well-posed and
@@ -35,7 +35,7 @@ The definition is symmetric in the plant and the controller. With $J:=\left[\beg
 \end{equation*}
 so $K(s)$ stabilizes $P(s)$ if and only if $P(s)$ stabilizes $K(s)$. The definition treats the two systems as equals, which is the source of the symmetry in every formula that follows.
 
-\section{Equivalent forms}
+\section{Equivalent characterizations}
 
 The definition is stated with transfer matrices. Classically, stability is stated with the closed-loop state. The two agree.
 

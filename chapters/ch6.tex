@@ -11,7 +11,7 @@ for exactly one stable $\Theta(s)$, and every closed-loop map is affine in $\The
 $P(s)=N(s)M(s)^{-1}=\Mt(s)^{-1}\Nt(s)$ are right and left coprime factorizations, and $X(s),Y(s),\Xt(s),\Yt(s)\in\RHinf$ satisfy the double Bezout identity \eqref{eq:double-bezout}.
 \end{standing}
 
-\section{Internal stability in terms of factors}
+\section{Internal stability via coprime factors}
 
 \begin{theorem}[Stability through factors {\cite[Thm.~5.1.6]{Vid11a}, \cite[Lemma~5.10]{ZDG96}}]\label{thm:factorstab}
 Let the controller have a left coprime factorization $K(s)=\Mt_c(s)^{-1}\Nt_c(s)$, with $\Mt_c(s)\in\RHinf^{m\times m}$ and $\Nt_c(s)\in\RHinf^{m\times p}$, and let
@@ -59,7 +59,7 @@ Let $P(s)$ and $K(s)$ be scalar, and let $K(s)$ stabilize $P(s)$. No pole of $P(
 $\Lambda(s)=\Mt_c(s)M(s)+\Nt_c(s)N(s)$ is a unit, so it has no zeros in $\Cpe$. At a pole $p\in\Cpe$ of $P(s)$ we have $M(p)=0$ by \cref{prop:factors-encode}. If $p$ were a zero of $K(s)$, then $\Nt_c(p)=0$, and $\Lambda(p)=0$. The second claim is the same argument with the roles of the factors exchanged.
 \end{proof}
 
-\section{The parameterization}
+\section{Main theorem}
 
 The key lemma says that a stable $\Theta(s)$ acts on the double Bezout identity by a shear and leaves it intact.
 
@@ -133,7 +133,7 @@ For a stable plant, take $N(s)=\Nt(s)=P(s)$, $M(s)=\Mt(s)=I$, $X(s)=\Xt(s)=0$, a
 The parameterization was found independently by Youla, Jabr, and Bongiorno \cite{YJB76a,YJB76b}, in the context of Wiener--Hopf design, and by Kučera \cite{Kuc75,Kuc79}, in the language of polynomial equations, with precursors in \cite{LNS71}; see \cite{Kuc11}. Desoer, Liu, Murray, and Saeks \cite{DLMS80} recast it in terms of rings, which is the form used here. The state-space formulas are due to Nett, Jacobson, and Balas \cite{NJB84}.
 \end{remark}
 
-\section{Every closed-loop map is affine in \texorpdfstring{$\Theta$}{Theta}}
+\section{Closed-loop maps}
 
 \begin{theorem}[The closed loop]\label{thm:closed-loop}
 For $K(s)=K_\Theta(s)$,
@@ -201,7 +201,7 @@ For instance, $\Theta(s)=-4$ gives the strictly proper controller $K(s)=8(s+1)/(
 \label{fig:gang}
 \end{figure}
 
-\section{\texorpdfstring{$\Theta$}{Theta} acts on a signal the loop cannot change}\label{sec:signal}
+\section{Signal-flow interpretation}\label{sec:signal}
 
 For a stable plant, \cref{fig:imc} showed that $\Theta(s)$ acts on a residual that contains only disturbances. The same holds for every plant.
 
@@ -257,7 +257,7 @@ Define the \emph{residual}
 
 The residual $\bs\nu$ is the part of the measurement that the nominal model cannot explain. Part (a) says that the controller cannot change it, because $\Mt(s)\vb e+\Nt(s)\vb u$ annihilates every pair $(\vb u,-\vb e)$ that is consistent with the plant. For a stable plant, $\Mt(s)=I$ and $\Nt(s)=P(s)$, and $\bs\nu=\vb e+P(s)\vb u$ is the internal-model residual \eqref{eq:imc-residual}. For an unstable plant, the residual is filtered by $\Mt(s)$, which removes the unstable dynamics before $\Theta(s)$ sees them. In the time domain, $\bs\nu$ is the observer's output error (\cref{sec:time}).
 
-\section{What \texorpdfstring{$\Theta$}{Theta} cannot change}\label{sec:interp}
+\section{Interpolation constraints}\label{sec:interp}
 
 The fixed factors in \cref{cor:gang} pin down the closed loop at the plant's unstable poles and zeros.
 
@@ -288,7 +288,7 @@ For the SISO plant, $S(1)=0$, $T(2)=0$, $S(2)=1$, and $T(1)=1$ for every $\Theta
 For $K_0(s)=\operatorname{diag}(2,0)$, $\So(1)=\left[\begin{smallmatrix}0&0\\-1&1\end{smallmatrix}\right]$ and $\To(2)=\left[\begin{smallmatrix}2/3&0\\2/3&0\end{smallmatrix}\right]$, as the theorem predicts. The theorem fixes $\So(1)$ only on the vector $(1,1)\T$ and $\To(2)$ only against $(-1,1)$. Elsewhere the loop is free.
 \end{example}
 
-\section{Two degrees of freedom}\label{sec:2dof}
+\section{Two-degree-of-freedom controllers}\label{sec:2dof}
 
 In a one-degree-of-freedom loop, the reference reaches the controller only through the error. A general \emph{two-degree-of-freedom} controller treats the reference and the measurement separately:
 \begin{equation*}
@@ -313,7 +313,7 @@ Internal stability of a two-parameter loop is \cite[Lemma~5.6.1, Thm.~5.6.3]{Vid
 
 The closed loop now has six distinct maps: the gang of four, plus the maps $N(s)\Theta_r(s)$ and $M(s)\Theta_r(s)$ from the reference. Together they form the \emph{gang of six} \cite{AM08}. The two parameters separate them. The feedback parameter $\Theta(s)$ shapes the gang of four. The reference parameter $\Theta_r(s)$ shapes the reference response, and the reference response $N(s)\Theta_r(s)$ can be any stable multiple of $N(s)$. Unstable poles constrain the feedback, but not the reference response. Nonminimum-phase zeros constrain both, because $N(s)$ appears in both.
 
-\section{The time-domain picture}\label{sec:time}
+\section{Observer-based realization}\label{sec:time}
 
 We now read the parameterization in state space. Use the factors of \cref{thm:ss-dbz}, and take $\vb r=0$, so that $\vb e=-(\vb y+\vb n)$.
 

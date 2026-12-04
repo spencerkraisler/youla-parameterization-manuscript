@@ -1,4 +1,4 @@
-\chapter{Robustness and the Price of \texorpdfstring{$\Theta$}{Theta}}\label{ch:lqg-robust}
+\chapter{Robustness of LQG Controllers}\label{ch:lqg-robust}
 
 LQR has guaranteed margins (\cref{cor:lqr-margins}), and LQG does not. This chapter uses the Youla parameter to say where the margins go and what it costs to get them back. Two facts from earlier chapters do the work. The input sensitivity is $\Si(s)=M(s)Y_\Theta(s)$ (\cref{cor:gang}), and the LQG cost is $J_\star+\norm{R^{1/2}\Theta V^{1/2}}_2^2$ (\cref{thm:lqg-cost}). The first says the margins are lost in the observer factor $Y(s)$. The second makes the cost of recovering them a convex quantity.
 
@@ -36,7 +36,7 @@ The upper limit $k_+$ is close to $1+1/\norm{\Ti}_\infty$. This is no accident. 
 \end{equation}
 A large peak of $\Ti(s)$ is therefore the obstruction, and we now find where it comes from.
 
-\section{Where the margins go}
+\section{Factoring the input sensitivity}
 
 \begin{proposition}[The LQR sensitivity is a coprime factor]\label{prop:lqr-sens}
 Let $L_F(s):=F(sI-A)^{-1}B$ be the LQR loop, broken at the plant input. Then
@@ -68,7 +68,7 @@ Nothing bounds $Y(s)$. It involves the product of the control gain $F$ and the f
 The classical fix, loop transfer recovery \cite{DS79}, keeps $\Theta(s)=0$ and changes the filter. It adds fictitious process noise at the plant input, which moves the center $K_0(s)$ so that $Y(s)\to I$, and hence $\Si(s)\to M(s)$. This works when $P(s)$ has no zeros in $\Cpe$. The cost is that the controller is no longer optimal for the true noise. The approach below keeps the center at the LQG controller and moves $\Theta(s)$ instead. Its cost is then exactly $\norm{R^{1/2}\Theta V^{1/2}}_2^2$.
 \end{remark}
 
-\section{The trade-off is convex}
+\section{The cost--robustness trade-off}
 
 By \cref{cor:gang}, $\Ti(s)=\Xt_\Theta(s)\Nt(s)=\Xt(s)\Nt(s)+M(s)\Theta(s)\Nt(s)$. This is affine in $\Theta(s)$. By \cref{thm:lqg-cost}, the extra cost $J-J_\star$ is a squared $\mathcal H_2$ norm of a linear function of $\Theta(s)$. Both are convex in $\Theta(s)$.
 
@@ -94,7 +94,7 @@ For the bound, $\Ti(s)=N(s)X_\Theta(s)$ in the single-input single-output case. 
 
 The graph of $\varphi$ is the exact trade-off between optimality and robustness. A point on it says: no stabilizing controller with cost at most $J_\star+\rho$ has a smaller peak. Convexity means that the first small increase of cost buys the most robustness.
 
-\section{The trade-off for Doyle's example}
+\section{Numerical example}
 
 We compute $\varphi$ for \cref{ex:doyle} with $q=100$. Here $R=V=1$, so the constraint is $\norm{\Theta}_2^2\le\rho$. Expand $\Theta(s)$ in an orthonormal basis of $\RHtwo$,
 \begin{equation*}

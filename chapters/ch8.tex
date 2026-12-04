@@ -32,7 +32,7 @@ where $T_{\vb z\bar{\vb v}}(s)$ is the closed-loop map from $\bar{\vb v}$ to $\v
 $(A,B)$ is stabilizable, $(A,C)$ is detectable, $(A,Q^{1/2})$ is detectable, and $(A,W^{1/2})$ is stabilizable.
 \end{standing}
 
-\section{The two Riccati equations}
+\section{Riccati equations}
 
 Under the Standing Assumption, the control and filter Riccati equations
 \begin{equation}\label{eq:riccati}
@@ -52,7 +52,7 @@ Each follows from \eqref{eq:riccati} by substituting $B\T\Pi=RF$ or $C\Sigma=VL\
 
 The gains $F$ and $L$ are stabilizing, so \cref{thm:ss-dbz} gives coprime factors of $P(s)$ built from them. From now on, $N(s)$, $M(s)$, $\Nt(s)$, $\Mt(s)$, $X(s)$, $Y(s)$, $\Xt(s)$, and $\Yt(s)$ denote these factors. The central controller $K_0(s)=Y(s)^{-1}X(s)$ is then the observer-based controller with the LQR and Kalman gains (\cref{cor:central}). It is the classical LQG controller \cite[Thm.~14.7]{ZDG96}. \Cref{ch:lqg-youla} proves its optimality from the parameterization.
 
-\section{Two spectral identities}
+\section{Spectral identities}
 
 Two transfer matrices carry the structure of the problem.
 \begin{itemize}
@@ -112,7 +112,7 @@ This is the dual of \cref{lem:lqr-inner}. The closed-loop filter Riccati equatio
 
 The two proofs are transposes of each other. The first uses only the control Riccati equation, and the second only the filter Riccati equation. A numerical check on a random plant with $(n,m,p)=(4,2,3)$ confirms all four identities to $10^{-14}$.
 
-\section{What the identities say}
+\section{LQR stability margins}
 
 \Cref{lem:kalman-coinner} says that the innovation $\bs\varepsilon=E(s)\bar{\vb v}$ has spectral density $E(j\omega)E(j\omega)^*=V$. It is white, with the same intensity as the measurement noise. The Kalman filter has removed every predictable component from the measurement.
 

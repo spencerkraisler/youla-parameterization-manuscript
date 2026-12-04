@@ -6,7 +6,7 @@ This chapter writes the LQG cost of every stabilizing controller as the optimal 
 The setting of \cref{ch:lqg-setup}. The coprime factors are those of \cref{thm:ss-dbz} with the LQR gain $F$ and the Kalman gain $L$, and $K_\Theta(s)$ is the controller of \cref{thm:youla}.
 \end{standing}
 
-\section{The closed loop}
+\section{The closed-loop map}
 
 \begin{proposition}[The LQG closed loop]\label{prop:lqg-loop}
 For $\Theta(s)\in\RHinf^{m\times p}$, the map from the normalized noise $\bar{\vb v}$ to $\vb z$ under $K_\Theta(s)$ is
@@ -110,7 +110,7 @@ $\Theta(s)=0$ is the unique minimizer of $J(K_\Theta)$ over $\Theta(s)\in\RHinf^
 
 This is the classical solution \cite[Thm.~14.7]{ZDG96}. Here it is an instance of \cref{thm:h2-projection}: with $T_2(s)=U(s)R^{-1/2}$ inner and $T_3(s)=V^{-1/2}E(s)$ co-inner, Steps 1 and 2 say that $\Gamma(s)$ has no stable part, so the projection is $\Theta_{\mathrm{opt}}(s)=0$. For Doyle's example of \cref{sec:doyle}, the formula for $J_\star$ agrees with a direct Lyapunov computation of the closed-loop cost to all printed digits, and \eqref{eq:lqg-cost-identity} agrees with it for a random plant and a random $\Theta(s)$ to $10^{-14}$.
 
-\section{Reading the identity}
+\section{Interpretation}
 
 Each term of \eqref{eq:lqg-cost-identity} has a meaning.
 \begin{itemize}
