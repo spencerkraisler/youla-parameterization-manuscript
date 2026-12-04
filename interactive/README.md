@@ -42,3 +42,7 @@ Each sits under the figure or example it extends.
 ## The tutor
 
 The tutor runs only where the page is opened inside Claude (the claude.ai artifact). It asks Claude with three tools that read the book source: `read_section`, `get_result` and `search_book`. It is told to cite printed numbers only from text it has read, and to mark anything beyond the book. Answers are rendered without HTML from the model: Markdown and TeX are turned into DOM nodes and KaTeX output.
+
+## The copy on claude.ai
+
+The tutor needs the page to be opened in Claude, so a copy is published as a claude.ai artifact: https://claude.ai/artifact/SrWsdZSnyAtz2PEFc9ecZ1 (it declares the `sample` capability). The copy is never edited. After CI commits a new `dist/index.html`, republish that file. The page's contents drawer names the commit it was built from.
